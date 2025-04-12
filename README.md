@@ -1,2 +1,2 @@
 # M129 LB2
-In diesem Repository dokumentiere ich den Fortschirtt der LB2 zum Modul 129 (LAN-Komponenten in Betrieb nehmen). 
+Dieses Repository dient der Dokumentation des Fortschritts der Leistungsbeurteilung 2 (LB2) im Modul 129: LAN-Komponenten in Betrieb nehmen. Hier werden alle relevanten Schritte, Erkenntnisse und Ergebnisse festgehalten.
