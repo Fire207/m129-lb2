@@ -2,7 +2,7 @@
 [01a]: ./Ressourcen/Titel_Subnetting.png
 [01b]: ./Ressourcen/Titel_Subnetting_200.png
 
-![TBZ Titel](./Ressourcen/M129_LB2_titel.png)
+![TBZ Titel](./ressourcen/M129_LB2_titel.png)
 
 # Intro
 
@@ -16,18 +16,18 @@ Viel Erfolg und viel Spass.
 ## Challenges
 
 **N1:** Kompetenzniveau 1 
-* [Basic](N1/) _(Einfach)_
+* [Basic](./N1/README.md) _(Einfach)_
 
 
 ---
 
 **N2:** Kompetenzniveau 2
-* [Advanced](N2/) _(Fortgeschritten)_
+* [Advanced](./N2/README.md) _(Fortgeschritten)_
 
 
 --- 
 
 **N3:** Kompetenzniveau 3
-* [Expert](N3/) _(Anspruchsvoll)_
+* [Expert](./N3/README.md) _(Anspruchsvoll)_
 
 <br>
