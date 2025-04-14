@@ -47,7 +47,13 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
     - Testen Sie vor der Abgabe sämtliche Komponenten und Verbindungen.
     - Demonstrieren Sie die laufende Umgebung und die Doku Ihrem Coach/Lehrer. Überlegen Sie sich vorher, wie sie das kurz und nachvollziehbar vorzeigen können.
 
-    
+
+
+# Lösungen
+Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
+
+![Excel-Sheet mit Lösungen](/N1/1/P1_1_Netzwerk-Einteilung_Loesung.png)
+
 <br>
 
 
