@@ -54,6 +54,9 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
 
 ![Excel-Sheet mit Lösungen](/N1/1/P1_1_Netzwerk-Einteilung_Loesung.png)
 
+Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert wurden: 
+![Filius mit Lösungen](P1_1_Filius_Loesung.png)
+
 <br>
 
 
