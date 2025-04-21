@@ -31,9 +31,21 @@ Sie haben festgestellt, dass Ihr lokales Netzwerk zu bestimmten Tageszeiten eine
 
 ## Abgabe:
 -  Live-Demo bei der LP (5-10’)
-
 <br>
 
+---
+
+> [!NOTE]
+> **WICHTIGER HINWEIS:**  
+> Dies ist nicht die finale Version der Dokumentation. Ich bin derzeit noch mit den Vorbereitungen beschäftigt.
+
+---
+
+> [⇧ **Zurück zu N3** (Expert)](N3/)
+
+---
+
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
 
 
 
