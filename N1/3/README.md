@@ -56,18 +56,16 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
 ### Anzahl und Größe der Subnetze
 
 *Benötigt:* 4 Subnetze  
-*Berechnung:*
-\$
-2^n \geq 4 \Rightarrow n = 3
-\$
-zusätzliche Bits für die Subnetzmaske  
+*Berechnung:*  
+$2^n \geq 4 \Rightarrow n = 2$  
+(zusätzliche Bits für die Subnetzmaske)
+
 *Neue Subnetzmaske:*  
 Ursprünglich: /26 (255.255.255.192)  
-Neu: /28 (255.255.255.240)  
+Neu: /28 (255.255.255.240)
+
 *Adressumfang pro Subnetz:*  
-\$
-2^{32-28} = 16
-\$
+$2^{32-28} = 16$  
 IP-Adressen, davon 14 nutzbare Hostadressen.
 
 ### Subnetz-Übersicht
@@ -78,6 +76,16 @@ IP-Adressen, davon 14 nutzbare Hostadressen.
 | 2       | 25.30.120.16     | 255.255.255.240 (/28) | 25.30.120.17 – 25.30.120.30  | 25.30.120.31         |
 | 3       | 25.30.120.32     | 255.255.255.240 (/28) | 25.30.120.33 – 25.30.120.46  | 25.30.120.47         |
 | 4       | 25.30.120.48     | 255.255.255.240 (/28) | 25.30.120.49 – 25.30.120.62  | 25.30.120.63         |
+
+Diese Tabelle zeigt nur, wie die Subnetzmasken aufgeteilt sind in Netzadresse und Broadcastadresse. Die eigentliche Lösung steht in dieser Excel-Lösungs-File: 
+
+[Excel-Sheet mit Lösungen](/N1/3/P1_3_Netzwerk-Einteilung_Loesung.xlsx)
+
+Hier sind ein paar Screenshots, die als Beweis der Lösung dienen sollen, falls die Excel-Datei nicht geöffnet werden kann. 
+
+Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert wurden: 
+![Excel Screenshot 1 von 2](/N1/3/P1_3_Netzwerk-Einteilung_Loesung-1-2.png)
+![Excel Screenshot 2 von 2](/N1/3/P1_3_Netzwerk-Einteilung_Loesung-2-2.png)
 
 ## 2. Umsetzung in Filius
 
@@ -97,22 +105,30 @@ IP-Adressen, davon 14 nutzbare Hostadressen.
 4. **Geräte konfigurieren:**  
    - Allen Endgeräten und Switches die passenden IP-Adressen und Subnetzmasken zuweisen.  
    - Router-Interfaces entsprechend konfiguriert, damit die Geräte ausserhalb von ihrem Subnetz mit den anderen Geräten kommunizieren können.
+  
+Screenshot der aktuellen Konfiguration: 
+![Aktuelle Konfiguration des Netzwerks](/N1/3/P1_3_Filius_Aktuelle-Konfiguration.png)
 
-5. **Testen:**  
-   - Mit Ping-Tests sicherstellen, dass Geräte im selben Subnetz miteinander kommunizieren können.  
-   - Überprüfen, dass die Subnetze korrekt voneinander getrennt sind.
+#### Erklärung:
+In dieser Filius-Konfiguration wurden die IP-Adressen für die PCs in den jeweiligen Subnetzen festgelegt. Beispielsweise hat PC-3 im Subnetz "Buchhaltung" die IP 25.50.120.3 mit einem Gateway von 25.50.120.1.
+
+### Routingtabelle: 
+![Aktuelle Routingtabelle](/N1/3/P1_3_Filius_Aktuelle-Routingtabelle.png)
+
+#### Erklärung:
+Damit man auch ausserhalb pingen kann, muss die Routingtabelle konfiguriert werden. Geräte in verschiedenen Abteilungen wie GL, Verkauf, Buchhaltung, Einkauf usw. können nur dann miteinander kommunizieren, wenn sie in einem Subnetz sind. 
 
 ## 3. Test und Nachweise
 
-### Um die Funktionalität und die korrekte Konfiguration des Netzwerks zu belegen, wurden folgende Tests durchgeführt und mit Screenshots dokumentiert:
+Um die Funktionalität und die korrekte Konfiguration des Netzwerks zu belegen, wurden folgende Tests durchgeführt und mit Screenshots dokumentiert:
 
 #### Ping-Tests innerhalb eines Subnetzes
 
 Es wurde sichergestellt, dass Computer im gleichen Subnetz sich gegenseitig erreichen können.
 
-![Ping-Test innerhalb Subnetz 1 von PC-10 zu PC-20 und umgekehrt](URL_zum_Screenshot)
+![Ping-Test innerhalb Subnetz GL von PC-2 zu PC-3 und umgekehrt](/N1/3/P1_3_Filius-Ping-Test-PC2-zu-PC3.png)
 
-PC-10 pingt PC-20: Antwort erhalten und umgekehrt
+PC-2 pingt PC-3: Antwort erhalten und umgekehrt
 
 ---
 
@@ -120,9 +136,13 @@ PC-10 pingt PC-20: Antwort erhalten und umgekehrt
 
 Es wurde geprüft, dass Computer aus unterschiedlichen Subnetzen sich nur über den Router erreichen können.
 
-![Ping-Test ausserhalb von Subnetz 2 nach Subnetz 5](URL_zum_Screenshot)
+![Ping-Test ausserhalb von Subnetz Verkauf nach Subnetz Buchhaltung](/N1/3/P1_3_Filius-Ping-Test-PC34-zu-PC19.png.png)
 
-PC-50 pingt PC-110: Antwort erhalten 
+PC-34 pingt PC-19: Antwort erhalten und umgekehrt
+
+![Ping-Test ausserhalb von Subnetz GL nach Subnetz Einkauf](/N1/3/P1_3_Filius-Ping-Test-PC2-zu-PC51.png.png)
+
+PC-2 pingt PC-51: Antwort erhalten und umgekehrt
 
 Somit funktioniert dieses Netzwerk einwandfrei.
 
@@ -136,11 +156,8 @@ Das Netzwerk wurde gemäß den Vorgaben in acht gleich große Subnetze aufgeteil
 
 ## 5. Anhang
 
-* Ausgefülltes Excel-Sheet ([Excel-Sheet mit Lösungen](URL_zur_Excel-Datei))  
-* Filius-Projektdatei ([Filius-Lösungsdatei](URL_zur_Filius-Datei))
-* </ANHANG>
-</LÖSUNG>
-
+* Ausgefülltes Excel-Sheet ([Excel-Sheet mit Lösungen](/N1/3/P1_3_Netzwerk-Einteilung_Loesung.xlsx))  
+* Filius-Projektdatei ([Filius-Lösungsdatei](/N1/3/P1_3_Loesung.fls))
 
 <br>
 
