@@ -146,17 +146,41 @@ Somit funktioniert dieses Netzwerk einwandfrei.
 
 ---
 
-## 4. Fazit
+## 4. Fragen und Antworten zum Netzwerkdesign
+
+### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Einkauf?
+In dem gezeigten Subnetzplan gibt es für die Abteilung Einkauf das Subnetz 6 (59.136.34.160 /27). Innerhalb dieses Subnetzes können 30 IP-Adressen verwendet werden, wobei 2 Adressen (die Netzwerk- und Broadcastadresse) reserviert sind, somit stehen 28 freie IP-Adressen für die Endgeräte der Abteilung Einkauf zur Verfügung.
+
+### 2. Wo liegt die Grenze bzgl. Zuweisung der IPs an Mitarbeiter? (Pro Abteilung)
+Die Grenze hängt von der Größe des Subnetzes ab, welches für eine bestimmte Abteilung reserviert wurde. In diesem Fall haben wir 8 gleich große Subnetze mit je 30 IP-Adressen erstellt, wobei jede Abteilung eines dieser Subnetze erhält. Die Grenze liegt somit bei maximal 30 IP-Adressen pro Abteilung.
+
+### 3. Ist dieses Netzwerk-Design realistisch? (Kritische Begründung)
+Das gezeigte Netzwerkdesign ist grundsätzlich realistisch, da es sich um ein typisches Subnetzieren eines CIDR-Bereichs handelt. Jedoch sollte berücksichtigt werden, dass /27 für größere Organisationen möglicherweise nicht ausreichend sein könnte, abhängig von der Anzahl der Endgeräte und zukünftigen Bedarf. Für den gegebenen Kontext ist es jedoch angemessen.
+
+### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+Einige mögliche Verbesserungen könnten sein:
+* Verwendung von kleineren Subnetzen (/28, /29) für kleinere Abteilungen, um Platz zu schaffen für zukünftigen Wachstum.
+* Einführung von Standardisierung und Konsistenz in der Namenskonvention für Geräte und Subnetze.
+* Überprüfung der Notwendigkeit von Routern zwischen Subnetzen, um Kosten zu sparen oder Leistung zu verbessern.
+
+### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+Nützliche Informationen wären:
+* Die tatsächliche Anzahl der Endgeräte pro Abteilung.
+* Zukünftige Wachstumspläne und Projektionen für zukünftigen IP-Bedarf.
+* Verwendete Dienste (wie VoIP, Videoüberwachung usw.), die spezifische Netzwerk-Anforderungen haben könnten.
+Durch Berücksichtigung dieser Punkte wäre es möglich ein besser auf die spezifischen Bedürfnisse abgestimmtes Netzwerkdesign zu erstellen.
+
+## 5. Fazit
 
 Das Netzwerk wurde gemäß den Vorgaben in acht gleich große Subnetze aufgeteilt, alle Geräte wurden korrekt konfiguriert und getestet.  
 Die Dokumentation und Screenshots belegen die erfolgreiche Umsetzung.
 
 ---
 
-## 5. Anhang
+## 6. Anhang
 
-- Ausgefülltes Excel-Sheet (![Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx))  
-- Filius-Projektdatei (![Filius-Lösungsdatei](/N1/2/P1_2_Loesung.fls))
+- Ausgefülltes Excel-Sheet ([Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx))  
+- Filius-Projektdatei ([Filius-Lösungsdatei](/N1/2/P1_2_Loesung.fls))
 
 
 <br>
