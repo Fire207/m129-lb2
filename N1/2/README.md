@@ -57,17 +57,15 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
 
 - **Benötigt:** 8 Subnetze  
 - **Berechnung:**  
-  \[
-  2^n \geq 8 \Rightarrow n = 3
-  \]  
-  zusätzliche Bits für die Subnetzmaske  
+  $2^n \geq 8 \Rightarrow n = 3$  
+  (zusätzliche Bits für die Subnetzmaske)  
+
 - **Neue Subnetzmaske:**  
   Ursprünglich: /24 (255.255.255.0)  
   Neu: /27 (255.255.255.224)  
+
 - **Adressumfang pro Subnetz:**  
-  \[
-  2^{32-27} = 32
-  \]  
+  $2^{32-27} = 32$  
   IP-Adressen, davon 30 nutzbare Hostadressen.
 
 ### Subnetz-Übersicht
@@ -85,7 +83,7 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
 
 Diese Tabelle zeigt nur, wie die Subnetzmasken aufgeteilt sind in Netzadresse und Broadcastadresse. Die eigentliche Lösung steht in dieser Excel-Lösungs-File: 
 
-![Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx)
+[Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx)
 
 Hier sind ein paar Screenshots, die als Beweis der Lösung dienen sollen, falls die Excel-Datei nicht geöffnet werden kann. 
 
