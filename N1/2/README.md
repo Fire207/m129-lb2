@@ -180,6 +180,14 @@ Die Dokumentation und Screenshots belegen die erfolgreiche Umsetzung.
 - Ausgefülltes Excel-Sheet ([Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx))  
 - Filius-Projektdatei ([Filius-Lösungsdatei](/N1/2/P1_2_Loesung.fls))
 
+---
+> [⇧ **Zurück zu N1** (Basic)](N1/)
+
+---
+
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
+
+---
 
 <br>
 

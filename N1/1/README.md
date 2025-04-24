@@ -68,6 +68,6 @@ Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert 
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 ---
