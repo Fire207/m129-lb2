@@ -58,12 +58,10 @@ Bei der Filius-Aufgabe geht es daurm, dass ich Fehler vom Netzwerk suchen muss u
 | PC-27                      | Gateway im ersten Oktett ist 107 statt 170. Korrigiert auf 170.                                             |
 | PC-43                      | Gateway-IP fehlt. Korrigiert und auf 170.11.83.41 gesetzt.                                                  |
 | PC-50                      | Letztes Oktett der IP ist 250 statt 50. Korrigiert auf 50.                                                  |
-| PC-51                      | Subnetzmaske ist 255.255.248.0 statt 255.255.255.248. Korrigiert auf 255.255.255.248.                       |
-| PC-58                      | Gateway ist 170.11.83.57 statt 170.11.83.55. Korrigiert auf 170.11.83.55.                                   |
+| PC-51                      | Subnetzmaske ist 255.255.248.0 statt 255.255.255.248. Korrigiert auf 255.255.255.248.                       |                  |
 | PC-59                      | Gateway ist 170.11.83.59 statt 170.11.83.57. Korrigiert auf 170.11.83.57.                                   |
 | Routingtabelle Subnetz 4   | Gateway ist 170.11.83.27 statt 170.11.83.25. Korrigiert auf 170.11.83.
 | Routingtabelle Subnetz 7   | Gateway Subnetzmaske ist auf 225.255.252.248, welches falsch ist. Korrigiert auf 255.255.255.248.    |25.                                   |
-| Routingtabelle Subnetz 8   | Gateway ist 170.11.83.57 statt 170.11.83.25. Korrigiert auf 170.11.83.55.    |
 
 ---
 
@@ -83,12 +81,20 @@ Bei der Filius-Aufgabe geht es daurm, dass ich Fehler vom Netzwerk suchen muss u
 ---
 
 ### 3. Screenshots als Beweis, dass es funktioniert
-Innerhalb des Subnetzes: 
+#### Innerhalb des Subnetzes: 
 ![Ping innerhalb vom Subnetz](/N1/4/P1_4_Filius-Ping-Test-PC2-zu-PC3.png)
+Erklärung: Der Ping-Test zwischen PC02 und PC03 im ersten Subnetz war erfolgreich. 
 
-Ausserhalb von Subnetzen: 
+#### Ausserhalb von Subnetzen: 
 ![Ping zwischen Subnetzen 1](/N1/4/P1_4_Filius-Ping-Test-PC2-zu-PC10.png)
+Erklärung: Der Ping-Test zwischen PC02 (Subbnetz 1) und PC10 (Subnetz 2) war erfolgreich.
+
 ![Ping zwischen Subnetzen 2](/N1/4/P1_4_Filius-Ping-Test-PC18-zu-PC42.png)
+Erklärung: Der Ping-Test zwischen PC18 (Subbnetz 3) und PC42 (Subnetz 6) war erfolgreich.
+
+![Ping vom ersten Subnetzen zum letzen](/N1/4/P1_4_Filius-Ping-Test-PC2-zu-PC59.png)
+Erklärung: Der Ping-Test zwischen PC02 (Subbnetz 1) und PC59 (Subnetz 8) war erfolgreich.
+
 ---
 
 ## 3. Fazit
