@@ -17,21 +17,6 @@ Sie erhalten ein virtuelles Netzwerk als Filiusdatei. Auf den ersten Blick kommt
 -   Zusätzlich halten Sie die **gefundenen Fehler und deren Behebung** in der separaten Tabelle fest.
 - Nachdem Sie sämtliche Fehler gefunden haben, testen Sie Ihr Lösungsfile mit dem Coach/Lehrer (Live-Demo)
 
-
-### Tasks:
-
-Führen Sie folgende Tasks durch:
-
-
-1. Laden Sie [**DIESES Excel-Sheet**](P1_4_Netzwerk-Einteilung.xlsx) runter und...
-    - Füllen Sie es gemäss den Vorgaben elektronisch aus.
-    - Schiessen Sie einen Screenshot der **letzten zwei Subnetze** (7. und 8. Netzwerk) und ergänzen Sie diesen in Ihrer Dokumentation mit entsprechendem Text.
-
-2.  Laden Sie [**DIESES Filius-File mit Fehlern**](P1_4_FEHLRER.fls) runter 
-    - Analysieren und testen Sie die Netzwerkumgebung.
-    - Überprüfen Sie die Konfiguration mit den Vorgaben des Netzwerkplans.
-    - Korrigieren und dokumentieren Sie sämtliche Fehler (folgendes Beispiel wäre denkbar).
-
 # Lösungen
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
