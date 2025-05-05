@@ -111,9 +111,16 @@ Die Gerätenamen enthalten einen Bezug zur IP-Adresse (z.B. PC-8130 → 130 im l
 - Ping-Tests zwischen den PCs in allen Subnetzen waren erfolgreich.
 
 ![Screenshot als Beweis](/N2/1/P2_1_Netzwerk-funktioniert.png)
+Der Ping-Test funktioniert in allen Abteilungen. Innerhalb und zwischen Subnetzen funktionieren ebenfalls. 
+
 ---
 
-## 7. Formative Fragen
+## 7. Aufgetretene Fehler
+### 1. Port einschalten
+Bei einem Fehler wunderte ich mich, warum das Netzwerk nicht richtig funktioniert. Es stellt sich heraus, dass ich die Ports beim Router noch nicht einschaltete. Als mir das bewusst wurde, war mir klar, wo der Übeltäter war. 
+![Der aufgetretener Fehler zeigte war, dass ich die Ports nicht einschaltete](/N2/1/Port%20einschalten.png)
+
+## 8. Formative Fragen
 
 ### Wieviele freie IP-Adressen gibt es in der Abteilung Einkauf?
 
@@ -161,7 +168,7 @@ Damit sollten nun alle formativen Fragen beantwortet haben.
 
 ---
 
-## 8. Anhang
+## 9. Anhang
 
 - [Excel-Sheet mit Netzwerkaufteilung](/N2/1/P2_1_Netzwerk-Einteilung_Loesung.xlsx)
 - Screenshots der Konfiguration und Ping-Tests (Siehe oben)
