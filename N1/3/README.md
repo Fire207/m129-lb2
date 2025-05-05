@@ -127,13 +127,50 @@ Somit funktioniert dieses Netzwerk einwandfrei.
 
 ---
 
-## 4. Fazit
+## 4. Formative Fragen zur Doku
+
+### Netzwerk mit vier gleich großen Subnetzen im letzten Oktett – Meine Antworten auf formative Fragen
+
+#### Wieviele freie IP-Adressen gibt es in der Abteilung Buchhaltung?
+
+In der Abteilung Buchhaltung verwende ich das Subnetz 25.30.120.32/28. Dieses Subnetz bietet insgesamt 16 IP-Adressen (berechnet als 
+2<sup>32</sup> − 2<sup>28</sup> = 16). Da ich eine Adresse für den Router reserviere (25.30.120.32), bleiben 14 freie IP-Adressen für Endgeräte übrig.
+
+#### Ist ein mögliches Wachstum der Firma berücksichtigt?
+
+Nein, ich habe im aktuellen Netzwerkdesign kein zukünftiges Wachstum eingeplant. Mit vier Subnetzen und jeweils 14 nutzbaren Adressen pro Subnetz stoße ich schnell an Grenzen. Sollte die Firma wachsen und mehr Abteilungen oder Geräte benötigen, müsste ich das Netzwerkdesign überarbeiten.
+
+#### Ist das Netzwerk-Design sinnvoll?
+
+Ich finde, das Netzwerkdesign erfüllt die aktuellen Anforderungen: Es gibt vier gleich große Subnetze, die erste IP-Adresse jedes Subnetzes ist für den Router reserviert, und die Endgeräte bekommen die nächsten Adressen. Allerdings ist das Design nicht zukunftssicher (siehe vorherige Antwort). Die Wahl von /28-Subnetzen ist nur dann sinnvoll, wenn ich sicher bin, dass nicht mehr Geräte benötigt werden.
+
+#### Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+
+Ja, ich habe mehrere Verbesserungsvorschläge:
+
+*   **Größere Subnetze:** Wenn ich mit Wachstum rechne, sollte ich größere Subnetze wählen (zum Beispiel /27 oder /26). So habe ich mehr freie IP-Adressen pro Abteilung und muss das Netzwerk seltener anpassen.
+*   **VLANs:** Mit VLANs (Virtual LANs) kann ich Abteilungen logisch trennen, ohne die Subnetzstruktur zu verändern. So kann ich mehr Geräte in einem Subnetz unterbringen und sie trotzdem voneinander isolieren.
+*   **Dynamische IP-Adressvergabe (DHCP):** Ein DHCP-Server würde die IP-Adressvergabe automatisieren, die Konfiguration vereinfachen und Fehler vermeiden.
+
+#### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+
+Um mein Netzwerkdesign gezielt zu optimieren, wären für mich folgende Informationen hilfreich:
+
+*   **Aktuelle und geplante Anzahl der Geräte pro Abteilung:** Damit kann ich die Subnetzgröße besser planen.
+*   **Wachstumspläne des Unternehmens:** Wie viele neue Abteilungen oder Mitarbeiter werden in den nächsten Jahren erwartet?
+*   **Sicherheitsanforderungen:** Gibt es spezielle Sicherheitsrichtlinien, die ich bei der Netzwerkgestaltung beachten muss (zum Beispiel Abteilungsisolation)?
+*   **Budgetbeschränkungen:** Wie viel Geld steht für die Modernisierung des Netzwerks zur Verfügung?
+*   **Vorhandene Infrastruktur:** Welche Hardware und Software ist schon vorhanden und kann weiter genutzt werden?
+
+---
+
+## 5. Fazit
 
 Das Netzwerk wurde gemäß den Vorgaben in acht gleich große Subnetze aufgeteilt, alle Geräte wurden korrekt konfiguriert und getestet. Die Dokumentation und Screenshots belegen die erfolgreiche Umsetzung.
 
 ---
 
-## 5. Anhang
+## 6. Anhang
 
 * Ausgefülltes Excel-Sheet ([Excel-Sheet mit Lösungen](/N1/3/P1_3_Netzwerk-Einteilung_Loesung.xlsx))  
 * Filius-Projektdatei ([Filius-Lösungsdatei](/N1/3/P1_3_Loesung.fls))
