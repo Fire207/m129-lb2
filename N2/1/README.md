@@ -175,6 +175,12 @@ Damit sollten nun alle formativen Fragen beantwortet haben.
 
 ---
 
+> [⇧ **Zurück zu N2** (Advanced)](N2/)
 
+---
+
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
+
+---
 
 <br>
