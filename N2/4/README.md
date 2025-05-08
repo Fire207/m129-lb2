@@ -66,4 +66,12 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
 (Lösung folgt)
 
 
+---
+
+> [⇧ **Zurück zu N2** (Basic)](N2/)
+
+---
+
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
+
 <br>

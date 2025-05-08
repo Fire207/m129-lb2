@@ -183,6 +183,7 @@ Mit diesen Informationen würde ich bessere Optimierungsvorschläge für dieses 
 ## 8. Anhang
 
 - [Excel-Sheet mit Netzwerkaufteilung](/N2/2/P2_2_Netzwerk-Einteilung_Loesung.xlsx)
+- [Cisco Packet Tracer Lösungsdatei](/N2/2/Loesung.pkt)
 - Screenshots der Konfiguration und Ping-Tests (siehe oben)
 
 ---

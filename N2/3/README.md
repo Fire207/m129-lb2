@@ -205,7 +205,9 @@ Das Netzwerk wurde erfolgreich konfiguriert und getestet, um die Anforderungen z
 
 ## 10. Anhang
 
-*   Filius-Projektdatei (nicht enthalten)
+- [Excel-Sheet mit Netzwerkaufteilung](/N2/3/P2_3_Netzwerk-Einteilung_Loesung.xlsx)
+- [Cisco Packet Tracer Lösungsdatei](/N2/3/P2_3_Loesung.pkt)
+- Screenshots der Konfiguration und Ping-Tests (siehe oben)
 ---
 
 > [⇧ **Zurück zu N2** (Basic)](N2/)

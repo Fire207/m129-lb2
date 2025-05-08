@@ -171,6 +171,7 @@ Damit sollten nun alle formativen Fragen beantwortet haben.
 ## 9. Anhang
 
 - [Excel-Sheet mit Netzwerkaufteilung](/N2/1/P2_1_Netzwerk-Einteilung_Loesung.xlsx)
+- [Cisco Packet Tracer Lösungsdatei](/N2/1/Loesung.pkt)
 - Screenshots der Konfiguration und Ping-Tests (Siehe oben)
 
 ---
