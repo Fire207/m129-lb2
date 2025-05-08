@@ -173,12 +173,12 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 ## 8. Formative Fragen
 
 **Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?**  
-→ In der Abteilung 'Verkauf' gibt es 1 freie nutzbare IP-Adresse. Das Subnetz umfasst 14 nutzbare IPs, von denen 13 für Geräte und das Gateway vergeben wurden. 
+→ In der Abteilung **Verkauf** gibt es **keine freien nutzbaren IP-Adressen** mehr. Das Subnetz umfasst 14 nutzbare IPs (von 34.112.98.65 bis 34.112.98.78), von denen **eine für den Gateway** und **13 für Geräte** vergeben wurden. Das Subnetz ist somit voll ausgelastet. 
 
 **Ist ein mögliches Wachstum der Firma berücksichtigt?**
 → Ja, das Netzwerkdesign berücksichtigt begrenzendes Wachstum: 
    - **Produktion**: 27 freie IPs
-   - **Verkauf**: 1 freie IP
+   - **Verkauf**: 0 freie IPs
    - **Gesamtnetz**: 172 unbenutzte IPs ab 34.112.98.84.
   
   Für grössere Erweiterungen müssen jedoch neue Subnetze im freien Adressbereich angelegt werden. 
@@ -188,6 +188,7 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 
 **Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?**  
 - Für größere Netzwerke: dynamisches Routing (OSPF), DHCP-Server, ACLs, ggf. größere Subnetze für Wachstum.
+- VLANs könnten die logische Trennung erweitern. 
 
 **Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?**  
 - **Wachstumsprognosen**: Wie viele neue Geräte pro Abteilung sind in den nächsten 3-5 Jahren geplant?
