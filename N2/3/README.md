@@ -31,37 +31,186 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Vom ISP erhalten sie den IP-Range: **34.112.98.0 /24**
 - Erstellen Sie **unterschiedlich grosse Subnetze** - für jede Abteilung eines, plus noch das **Transfernetz**.
 
-
-### Tasks:
-
-Führen Sie folgende Tasks durch:
-
-
-1. Dokumentieren Sie Ihr Vorgehen nachvollziehbar. Achten Sie darauf, dass **wichtige und nutzvolle Informationen** (wie z.B. die **Netzwerk-IDs** etc...) festgehalten werden und halten Sie sich an die allgemeinen Vorgaben des Coaches (z.B. Form der Dokumentation, Demos etc...).
-
-2. Unten ist ein Kreisdiagramm dargestellt. Für das Transfernetz gibt es da **zwei Varianten**. Für welche dieser beiden entscheiden Sie sich? Begründen Sie Ihre Entscheidung. Falls Sie für Ihre Dokumentation bei dieser oder anderen Aufgaben selber ein solches Kreisdiagramm erstellen möchten, können Sie dafür [**DIESE Visio-Vorlage**](P2_3_subnetz-kreis_BEISPIEL_VORLAGE.vsdx) downloaden und bearbeiten. Das erleichter das Verständnis und gibt Extra-mile Punkte. ;-) 
-
-    ![Kreisdiagramm](P2_3_subnetz-kreis_800.jpg)
-
-3. Laden Sie [**DIESES Excel-Sheet**](P2_3_Netzwerk-Einteilung.xlsx) runter und...
-    - Füllen Sie es gemäss den Vorgaben elektronisch aus.
-    - Schiessen Sie einen Screenshot der **ersten zwei Subnetze** (1. und 2. Netzwerk) und ergänzen Sie diesen in Ihrer Dokumentation mit entsprechendem Text.
-
-
-4.  Laden Sie [**DIESE Packet Tracer Vorlage**](P2_3_Vorlage.pkt) runter und...
-    - Bauen Sie das oben definierte Netzwerk darin auf (Geräte korrekt mit Ethernetkabeln verbinden).
-    - Achten Sie auf die **Reihenfolge** der Subnetze (Links ist die Abteilung Produktion, rechts die Abteilung Verkauf)
-    - Berücksichtigen Sie die Namenskonvention (gemäss Netzwerkplan)
-    - Die **erste IP-Adresse** jedes Subnets ist für den **Router** reserviert.
-    - Die Endgeräte erhalten eine IP-Adressen innerhalb ihres Subnetzes.
-    - Wenn Sie das Netzwerk-Design **sauber aufgezeichnet** haben, ist es einfacher, die vier PCs und die beiden Router korrekt zu konfigurieren. Printer und weitere PCs müssen sie **nicht** hinzufügen. Die Geräte, die in der Packet Tracer Vorlage bereits vorhanden sind reichen aus.
-    - Konfigurieren Sie sämtliche Geräte so, dass alles nachvollziehbar ist und einwandfrei funktioniert.
-    - Testen Sie vor der Abgabe sämtliche Komponenten.
-    - Demonstrieren Sie die laufende Umgebung und die Doku Ihrem Coach/Lehrer. Überlegen Sie sich vorher, wie sie das kurz und nachvollziehbar vorzeigen können. 
-
 # Lösungen
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
-(Lösung folgt)
 
+## 1. Analyse der Anforderungen und Vorgehen
+
+Für diese Aufgabe muss ich den Bereich **34.112.98.0/24** in drei unterschiedlich große Subnetze unterteilen:  
+- **Produktion**: 15 PCs + 10 Laptops + 10 Drucker = **35 Geräte**  
+- **Verkauf**: 5 PCs + 6 Laptops + 2 Drucker = **13 Geräte**  
+- **Transfernetz**: 2 Router-Interfaces
+
+Ich nutze **VLSM** (Variable Length Subnet Masking), um den Adressraum effizient zu nutzen. Dafür ermittle ich für jedes Teilnetz die minimale Netzgröße, die alle Geräte + Gateway aufnehmen kann.
+
+---
+
+## 2. Subnetting-Berechnung
+
+### Bedarfsanalyse und Netzgrößen
+
+| Abteilung    | Gerätebedarf | +Gateway | Benötigte nutzbare IPs | Kleinste Netzgröße (2^n) | Subnetzmaske      | CIDR |
+|--------------|-------------|----------|------------------------|--------------------------|-------------------|------|
+| Produktion   | 35          | +1       | 36                     | 64 (2^6)                 | 255.255.255.192   | /26  |
+| Verkauf      | 13          | +1       | 14                     | 16 (2^4)                 | 255.255.255.240   | /28  |
+| Transfernetz | 2           | -        | 2                      | 4 (2^2)                  | 255.255.255.252   | /30  |
+
+---
+
+### Subnetzvergabe (vom größten zum kleinsten, "gleich anschliessend")
+
+| Netzwerk     | Netzwerk-ID (CIDR)   | Subnetzmaske        | Gesamtadressen | Nutzbare IPs | Erste nutzbare IP (Gateway) | Letzte nutzbare IP | Broadcast-Adresse   |
+|--------------|----------------------|---------------------|----------------|--------------|----------------------------|--------------------|---------------------|
+| Produktion   | 34.112.98.0/26       | 255.255.255.192     | 64             | 62           | 34.112.98.1                | 34.112.98.62       | 34.112.98.63        |
+| Verkauf      | 34.112.98.64/28      | 255.255.255.240     | 16             | 14           | 34.112.98.65               | 34.112.98.78       | 34.112.98.79        |
+| Transfernetz | 34.112.98.80/30      | 255.255.255.252     | 4              | 2            | 34.112.98.81 (R1)          | 34.112.98.82 (R2)  | 34.112.98.83        |
+| **Unbenutzt**| 34.112.98.84-255     | -                   | 172            | -            | -                          | -                  | -                   |
+
+Ich habe mich für die direkte Integration des Transfernetzes entschieden, da es unmittelbar an das nächste Netzwerk angrenzt und aktuell keine weiteren Netzwerke geplant sind. Eine weit hintere Unterteilung hätte potenziell Konflikte verursachen können, wenn sich die IP-Adressen bereits in Verwendung befänden. Ebenfalls würde es dann nur zu IP-Verschwendung gekommen, was unprofitabel und nicht zielführend für den Arbeitsworkflow ist. Aus diesem Grund entschloss ich mich für "gleich anschliessend". 
+
+---
+
+## 3. Begründung des Vorgehens
+
+- **VLSM** ist die effizienteste Methode, wenn unterschiedlich große Subnetze benötigt werden.  
+- Ich beginne mit dem größten Netz, um Fragmentierung zu vermeiden und sicherzustellen, dass alle Netze ausreichend Platz finden.  
+- Das Transfernetz erhält ein /30-Subnetz, da nur zwei IPs für die Router benötigt werden – das spart Adressen.
+
+---
+
+## 4. Kuchenmodell-Erklärung
+
+Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktuelle Netzwerk in kleinere Kuchenstücke aufgeteilt ist, um diese Konzipierung besser verstehen zu können: 
+
+![Bild des Kuchendiagramms](/N2/3/P2_3_Kreisdiagramm.png)
+
+**Erklärung**: Für die Subnetzaufteilung von 34.112.98.0/24 wurde die erste Transfernetz-Variante ausgewählt. Die Vorgehensweise sieht wie folgt aus: Zunächst wird das größte Subnetz (Produktion) mithilfe von VLSM analysiert, anschließend das kleinere Verkaufsnetz. Das sehr kleine Transfernetz (/30) wird direkt anschließend platziert, um den Adressraum optimal zu nutzen und Fragmentierung zu vermeiden. Die alternative Variante hätte zu einer unnötigen Blockierung von Adressraum geführt. Die Struktur des Kuchendiagramms zeichnet sich durch eine effiziente und nachvollziehbare Anordnung der Netze aus.
+
+---
+
+## 5. Geräte- und IP-Konfiguration
+
+### Router Konfiguration:
+*   **Router-Produktion:**
+    *   Interface Produktion: 34.112.98.1/26
+    *   Interface Transfernetz: 34.112.98.65/30
+*   **Router-Verkauf:**
+    *   Interface Verkauf: 34.112.98.69/27
+    *   Interface Transfernetz: 34.112.98.66/30
+
+### Endgeräte Konfiguration:
+
+| Gerät        | IP-Adresse | Subnetzmaske       | Gateway      | Subnetz     |
+|--------------|------------|--------------------|--------------|-------------|
+| Router-Produktion  | 34.112.98.1 | 255.255.255.192   | -            | Produktion  |
+| PC-P01  | 34.112.98.2 | 255.255.255.192   | -            | Produktion  |
+| PC-P02  | 34.112.98.3 | 255.255.255.192   | -            | Produktion  |  
+| Router-Verkauf  | 34.112.98.65 | 255.255.255.240   | -            | Verkauf  |
+| PC-V01  | 34.112.98.66 | 255.255.255.240   | -            | Verkauf  |
+| PC-V02  | 34.112.98.67 | 255.255.255.240   | -            | Verkauf  |
+| Router-Produktion (Transfer)| 34.112.98.81     | 255.255.255.252 | Router-Verkauf        |
+| Router-Verkauf (Transfer)   | 34.112.98.82     | 255.255.255.252 | Router-Produktion     |
+
+### Routingtabelle RT-01
+
+| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | 
+|--------------------|---------------------|--------------------|
+| 34.112.98.0        | 255.255.255.192     | -                  | 
+| 34.112.98.64       | 255.255.255.240     | -                  | 
+| 34.112.98.80       | 255.255.255.252     | -                  | 
+| 0.0.0.0            | 0.0.0.0             | 34.112.98.82       | 
+
+---
+
+### Routingtabelle ISP-Router
+
+| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | 
+|--------------------|---------------------|--------------------|
+| 34.112.98.80       | 255.255.255.252     | -                  | 
+| 34.112.98.0        | 255.255.255.192     | 34.112.98.81       | 
+| 34.112.98.64       | 255.255.255.240     | 34.112.98.81       |
+
+---
+
+**Hinweis:**  
+- Die Routingtabelle zeigt, wie RT-01 und der ISP-Router die verschiedenen Netzwerke erreichen.
+- Die Default-Route (0.0.0.0/0) auf RT-01 sorgt dafür, dass alle nicht explizit bekannten Netze an den ISP weitergeleitet werden.
+- Die statischen Routen auf dem ISP-Router zeigen zurück auf das Transfernetz-Interface von RT-01.
+
+---
+
+**So sehen die beiden Routingtabellen aus, die ich für dieses Netzwerk nun umsetzen werde.**
+
+---
+
+## 6. Excel-Sheet
+
+TextIch löste die Excel-Aufgabe so gut es ging und packe hier die [Excel-Sheet mit Lösungen](/N2/3/P2_3_Netzwerk-Einteilung_Loesung.xlsx) und ein paar Screenshots als Beweise, im Fall wenn die Excel-Datei nicht funktionieren sollte: 
+![Excel Screenshot der ersten beiden Subnetze](/N2/3/P2_3_Die%20ersten%20beiden%20Subnetze.png)
+![Excel Screenshot der letzten beiden Subnetze](/N2/3/P2_3_Die%20Transfernetze.png)
+Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle. So werden mehrere Netzwerke verbunden und alle miteinander verbunden.
+
+---
+
+## 7. Umsetzung in Cisco Packet Tracer
+
+**Schritte:**
+1. **Alle PCs eingerichtet**: Ich gab jedem PC die passende IP-Adresse, welches im Bild bei "Netzwerkplan" oben ist ihre IP-Adresse gegeben. Diese sind sonst unter "Endgeräte Konfiguration" zu sehen. Mit allen Infos mit deren Subnetzen und Gateways. Jedoch funktioniert noch nicht alles (Siehe Bild): 
+![PCs sind zwar eingerichtet, das Netzwerk funktioniert aber immer noch nicht](/N2/3/P2_3_Netz-eingerichtet,%20geht%20noch%20nicht.png)
+2. **Alle Gateways angegeben**: Damit die PCs überhaupt miteinander kommunizieren können, unabhängig in welchem Subnetz sie sind, konfigurierite ich die IPs der Router in den Interfaces und aktivierte alle Schnittstellen. 
+3. **Routing konfiguriert**: Nun kam der schwierige Teil, das Routing zu definieren. Ich öffnete die GUI-Einstellungen zum Punkt "Routing" und konfigurierte die Routingtabellen Statisch ein. Diese habe ich beim "RT-01"-Router, sowie beim ISP-Router durchgeführt (Siehe Bild): 
+![Routing für Router RT-01 konfiguriert](/N2/3/P2_3_RT-01_Routing-Konf.png)
+**Erklärung**: Hier konfigurierte ich das Routing für den RT-01 Router. Das ist der Router, welches für die Verbindung zwischen den beiden Abteilungen "Produktion" und "Verkauf" zuständig ist.
+![Routing für ISP-Router konfiguriert](/N2/3/P2_3_ISP_Routing-Konf.png)
+**Erklärung**: Hier konfigurierte ich das Routing für den ISP-Router, damit die Geräte, unabhängig vom Subnetz, ins Internet gehen können. 
+
+4. **Ping-Test**: Ich führte Ping-Tests durch, ob die Verbindungen nun funktionieren und zu meiner Überraschung, diese Methode, so wie ich es jetzt konfigurierte, funktioniert (Siehe Bild):
+
+![Ping-Test funktioniert einwandfrei!](/N2/3/P2_3_Netz-eingerichtet,%20funktioniert.png)
+
+---
+
+## 8. Formative Fragen
+
+**Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?**  
+→ In der Abteilung 'Verkauf' gibt es 1 freie nutzbare IP-Adresse. Das Subnetz umfasst 14 nutzbare IPs, von denen 13 für Geräte und das Gateway vergeben wurden. 
+
+**Ist ein mögliches Wachstum der Firma berücksichtigt?**
+→ Ja, das Netzwerkdesign berücksichtigt begrenzendes Wachstum: 
+   - **Produktion**: 27 freie IPs
+   - **Verkauf**: 1 freie IP
+   - **Gesamtnetz**: 172 unbenutzte IPs ab 34.112.98.84.
+  
+  Für grössere Erweiterungen müssen jedoch neue Subnetze im freien Adressbereich angelegt werden. 
+
+**Ist das Netzwerk-Design sinnvoll?**  
+→ Ja, VLSM (Variable Length Subnet Masking) ist effizient, die Trennung erhöht Sicherheit und Übersichtlichkeit. **/30-Subnetz für Transfernetz** spart Adressen und ist praxistauglich. 
+
+**Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?**  
+- Für größere Netzwerke: dynamisches Routing (OSPF), DHCP-Server, ACLs, ggf. größere Subnetze für Wachstum.
+
+**Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?**  
+- **Wachstumsprognosen**: Wie viele neue Geräte pro Abteilung sind in den nächsten 3-5 Jahren geplant?
+- **Sicherheitsrichtlinien**: Gibt es spezielle Daten oder Compliance-Vorgaben, die isoliert werden müssen?
+- **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades zur Verfügung?
+- **Redundanzanforderungen**: Wie kritisch ist die Verfügbarkeit? (Ebenfalls wichtig)
+- **Anwendungsprofile**: Werden bandbreitenintensive Dienste (Video-Streaming, VoIP) genutzt?
+
+---
+
+## 9. Fazit
+
+Das Netzwerk wurde erfolgreich konfiguriert und getestet, um die Anforderungen zu erfüllen.  Die Dokumentation beschreibt den Planungsprozess, die Konfiguration und die Testergebnisse.  Verbesserungsvorschläge für zukünftige Erweiterungen wurden ebenfalls aufgeführt.
+
+## 10. Anhang
+
+*   Filius-Projektdatei (nicht enthalten)
+---
+
+> [⇧ **Zurück zu N2** (Basic)](N2/)
+
+---
+
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 <br>
