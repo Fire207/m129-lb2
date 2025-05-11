@@ -113,22 +113,22 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ### Routingtabelle RT-01
 
-| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | 
-|--------------------|---------------------|--------------------|
-| 34.112.98.0        | 255.255.255.192     | -                  | 
-| 34.112.98.64       | 255.255.255.240     | -                  | 
-| 34.112.98.80       | 255.255.255.252     | -                  | 
-| 0.0.0.0            | 0.0.0.0             | 34.112.98.82       | 
+| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | Typ      |
+|--------------------|---------------------|--------------------|----------|
+| 34.112.98.0        | 255.255.255.192     | -                  | C        |
+| 34.112.98.64       | 255.255.255.240     | -                  | C        |
+| 34.112.98.80       | 255.255.255.252     | -                  | C        |
+| 0.0.0.0            | 0.0.0.0             | 34.112.98.82       | S*       |
 
 ---
 
 ### Routingtabelle ISP-Router
 
-| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | 
-|--------------------|---------------------|--------------------|
-| 34.112.98.80       | 255.255.255.252     | -                  | 
-| 34.112.98.0        | 255.255.255.192     | 34.112.98.81       | 
-| 34.112.98.64       | 255.255.255.240     | 34.112.98.81       |
+| Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | Typ      |
+|--------------------|---------------------|--------------------|----------|
+| 34.112.98.80       | 255.255.255.252     | -                  | C        |
+| 34.112.98.0        | 255.255.255.192     | 34.112.98.81       | S        |
+| 34.112.98.64       | 255.255.255.240     | 34.112.98.81       | S        |
 
 ---
 
@@ -136,6 +136,11 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 - Die Routingtabelle zeigt, wie RT-01 und der ISP-Router die verschiedenen Netzwerke erreichen.
 - Die Default-Route (0.0.0.0/0) auf RT-01 sorgt dafür, dass alle nicht explizit bekannten Netze an den ISP weitergeleitet werden.
 - Die statischen Routen auf dem ISP-Router zeigen zurück auf das Transfernetz-Interface von RT-01.
+- C steht für "Connected" (direkt verbundenes Netzwerk). 
+- S steht für "Static" (statische Route).
+- S mit Sternchen (S*) steht für die Standardroute. 
+
+So kann man in der Routingtabelle ganz übersichtlich sehen, wie der Router das jeweilige Zielnetz erreichen kann.
 
 ---
 
@@ -157,11 +162,15 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 **Schritte:**
 1. **Alle PCs eingerichtet**: Ich gab jedem PC die passende IP-Adresse, welches im Bild bei "Netzwerkplan" oben ist ihre IP-Adresse gegeben. Diese sind sonst unter "Endgeräte Konfiguration" zu sehen. Mit allen Infos mit deren Subnetzen und Gateways. Jedoch funktioniert noch nicht alles (Siehe Bild): 
 ![PCs sind zwar eingerichtet, das Netzwerk funktioniert aber immer noch nicht](/N2/3/P2_3_Netz-eingerichtet,%20geht%20noch%20nicht.png)
+
 2. **Alle Gateways angegeben**: Damit die PCs überhaupt miteinander kommunizieren können, unabhängig in welchem Subnetz sie sind, konfigurierite ich die IPs der Router in den Interfaces und aktivierte alle Schnittstellen. 
-3. **Routing konfiguriert**: Nun kam der schwierige Teil, das Routing zu definieren. Ich öffnete die GUI-Einstellungen zum Punkt "Routing" und konfigurierte die Routingtabellen Statisch ein. Diese habe ich beim "RT-01"-Router, sowie beim ISP-Router durchgeführt (Siehe Bild): 
+3. 
+4. **Routing konfiguriert**: Nun kam der schwierige Teil, das Routing zu definieren. Ich öffnete die GUI-Einstellungen zum Punkt "Routing" und konfigurierte die Routingtabellen Statisch ein. Diese habe ich beim "RT-01"-Router, sowie beim ISP-Router durchgeführt (Siehe Bild): 
 ![Routing für Router RT-01 konfiguriert](/N2/3/P2_3_RT-01_Routing-Konf.png)
+
 **Erklärung**: Hier konfigurierte ich das Routing für den RT-01 Router. Das ist der Router, welches für die Verbindung zwischen den beiden Abteilungen "Produktion" und "Verkauf" zuständig ist.
 ![Routing für ISP-Router konfiguriert](/N2/3/P2_3_ISP_Routing-Konf.png)
+
 **Erklärung**: Hier konfigurierte ich das Routing für den ISP-Router, damit die Geräte, unabhängig vom Subnetz, ins Internet gehen können. 
 
 4. **Ping-Test**: Ich führte Ping-Tests durch, ob die Verbindungen nun funktionieren und zu meiner Überraschung, diese Methode, so wie ich es jetzt konfigurierte, funktioniert (Siehe Bild):
@@ -172,10 +181,10 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 
 ## 8. Formative Fragen
 
-**Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?**  
+### Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?  
 → In der Abteilung **Verkauf** gibt es **keine freien nutzbaren IP-Adressen** mehr. Das Subnetz umfasst 14 nutzbare IPs (von 34.112.98.65 bis 34.112.98.78), von denen **eine für den Gateway** und **13 für Geräte** vergeben wurden. Das Subnetz ist somit voll ausgelastet. 
 
-**Ist ein mögliches Wachstum der Firma berücksichtigt?**
+### Ist ein mögliches Wachstum der Firma berücksichtigt?
 → Ja, das Netzwerkdesign berücksichtigt begrenzendes Wachstum: 
    - **Produktion**: 27 freie IPs
    - **Verkauf**: 0 freie IPs
@@ -183,14 +192,14 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
   
   Für grössere Erweiterungen müssen jedoch neue Subnetze im freien Adressbereich angelegt werden. 
 
-**Ist das Netzwerk-Design sinnvoll?**  
+### Ist das Netzwerk-Design sinnvoll?  
 → Ja, VLSM (Variable Length Subnet Masking) ist effizient, die Trennung erhöht Sicherheit und Übersichtlichkeit. **/30-Subnetz für Transfernetz** spart Adressen und ist praxistauglich. 
 
-**Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?**  
+### Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?  
 - Für größere Netzwerke: dynamisches Routing (OSPF), DHCP-Server, ACLs, ggf. größere Subnetze für Wachstum.
 - VLANs könnten die logische Trennung erweitern. 
 
-**Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?**  
+### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?  
 - **Wachstumsprognosen**: Wie viele neue Geräte pro Abteilung sind in den nächsten 3-5 Jahren geplant?
 - **Sicherheitsrichtlinien**: Gibt es spezielle Daten oder Compliance-Vorgaben, die isoliert werden müssen?
 - **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades zur Verfügung?

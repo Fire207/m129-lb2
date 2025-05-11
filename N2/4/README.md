@@ -167,7 +167,7 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 2. **Gateways einrichten**: Die Gateways wurde noch nicht beim Router konfiguriert. Diese konfigurierte ich noch entsprechend alle bei den entsprechenden Interfaces. Es sieht etwas besser aus, aber noch nicht genug. Die Verbindungen zwischen den Abteilungen schienen grün geworden zu sein, was symbolisiert, dass die Verbindung intern zwischen Abteilungen nun funktioniert, aber die Geräte noch nicht ins Internet gehen können (Siehe Bild):
 ![PCs und der Router haben den richtigen Gateway, funktionieren aber noch nicht richtig](/N2/4/P2_4_Angeschlossen,%20konfiguriert,%20funktioniert%20nicht.png)
 
-3. **Routingtabelle konfigurieren**: Damit es zu einer erfolgreichen Verbindung im Netzwerk kommt, müssen die Routingtabellen eingerichtet werden (Siehe Infos der Routingtabelle bei Abschnitt 5). 
+3. **Routingtabelle konfigurieren + Ping-Tests**: Damit es zu einer erfolgreichen Verbindung im Netzwerk kommt, müssen die Routingtabellen eingerichtet werden (Siehe Infos der Routingtabelle bei Abschnitt 5). 
 ![Konfiguration der beiden Routingtabellen](/N2/4/P2_4_Routingtabelle%20ISP%20und%20RT-01.png)
 
 Sobald ich diese entsprechend konfigurierte, funktionieren die Verbindungen nun (Siehe Bild):
