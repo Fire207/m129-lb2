@@ -27,38 +27,93 @@ Das Netzwerklayout ist für alle Aufgaben identisch:
 4. [Netzwerk-Fehler-4](Netzwerk-Fehler-4.fls)
 5. [Netzwerk-Fehler-5](Netzwerk-Fehler-5.fls)
 
-## Lösungen
-Ich möchte darauf hinweisen, dass es sich hierbei nicht um fertige Lösungen handelt. Ich möchte vorsichtig darauf hinweisen, dass sie lediglich als Vorlage dienen, um mir einen leichteren Einstieg zu ermöglichen und die Aufgaben effizienter zu lösen. 
+# Meine Lösung
+Hiermit erkläre ich nun, wo ich die Fehler in den jeweiligen Filius-Aufträge gefunden habe und welche Fehler dies genau waren, damit die Netzwerke wieder einwandfrei funktionieren. 
 
-**Fehlerbeschrieb für die einzelnen Aufgaben**
+## 1. Fehlersuche im Auftrag "Netzwerk-Fehler-1.fls"
 
-| **Filename** | **Fehlerbeschrieb** |
-|--------------|---------------------|
-| Netzwerk-Fehler-1.fls | ... |
-| Netzwerk-Fehler-2.fls | ... |
-| Netzwerk-Fehler-3.fls | ... |
-| Netzwerk-Fehler-4.fls | ... |
-| Netzwerk-Fehler-5.fls | ... |
+| **Gerät**             | **Fehlerbeschrieb** |
+|-----------------------|---------------------|
+|                       |                     |
+|                       |                     |
 
 
-**Gefundene Fehler (und Korrekturen) für die einzelnen Aufgaben**
-
-| **Filename** | **Gefundener Fehler, ausgeführte Korrektur**    |
-|-------------|----|
-| Netzwerk-Fehler-1.fls | ... |
-| Netzwerk-Fehler-2.fls | ... |
-| Netzwerk-Fehler-3.fls | ... |
-| Netzwerk-Fehler-4.fls | ... |
-| Netzwerk-Fehler-5.fls | ... |
-
-
-**Fehlersuche Journal**
+### 1.1 Fehlersuche Journal
 
 | **Ausgeführter Test** | **Beobachtetes Resultat/ (Ausgeführte Korrektur)** |
 |------------|----------|
 | Test A | ... |
 | Test B | ... |            
 
+---
+
+## 2. Fehlersuche im Auftrag "Netzwerk-Fehler-2.fls"
+
+| **Gerät**             | **Fehlerbeschrieb** |
+|-----------------------|---------------------|
+|                       |                     |
+|                       |                     |
+
+
+### 2.1 Fehlersuche Journal
+
+| **Ausgeführter Test** | **Beobachtetes Resultat/ (Ausgeführte Korrektur)** |
+|------------|----------|
+| Test A | ... |
+| Test B | ... |            
+
+---
+
+## 3. Fehlersuche im Auftrag "Netzwerk-Fehler-3.fls"
+
+| **Gerät**             | **Fehlerbeschrieb** |
+|-----------------------|---------------------|
+|                       |                     |
+|                       |                     |
+
+
+### 3.1 Fehlersuche Journal
+
+| **Ausgeführter Test** | **Beobachtetes Resultat/ (Ausgeführte Korrektur)** |
+|------------|----------|
+| Test A | ... |
+| Test B | ... |            
+
+---
+
+## 4. Fehlersuche im Auftrag "Netzwerk-Fehler-4.fls"
+
+| **Gerät**             | **Fehlerbeschrieb** |
+|-----------------------|---------------------|
+|                       |                     |
+|                       |                     |
+
+
+### 4.1 Fehlersuche Journal
+
+| **Ausgeführter Test** | **Beobachtetes Resultat/ (Ausgeführte Korrektur)** |
+|------------|----------|
+| Test A | ... |
+| Test B | ... |            
+
+---
+
+## 5. Fehlersuche im Auftrag "Netzwerk-Fehler-5.fls"
+
+| **Gerät**             | **Fehlerbeschrieb** |
+|-----------------------|---------------------|
+|                       |                     |
+|                       |                     |
+
+
+### 5.1 Fehlersuche Journal
+
+| **Ausgeführter Test** | **Beobachtetes Resultat/ (Ausgeführte Korrektur)** |
+|------------|----------|
+| Test A | ... |
+| Test B | ... |            
+
+---
 
 <br>
 

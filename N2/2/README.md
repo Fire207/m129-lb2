@@ -99,7 +99,7 @@ Nun vergebe ich dem Netzwerk eine Konfiguration.
 
 
 So soll die Konfiguration aussehen, wenn alles konfiguriert ist und funktioniert: 
-![Das Netzwerk zeigt keine Fehler auf](/N2/1/P2_1_Fertiges%20Netzwerk.png)
+![Das Netzwerk zeigt keine Fehler auf](/N2/2/P2_2_Fertiges%20Netzwerk.png)
 
 **Hinweis:**  
 Die Gerätenamen enthalten einen Bezug zur IP-Adresse (z.B. PC-8130 → 130 im letzten Oktett).
