@@ -49,7 +49,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 
 
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ![Excel-Sheet mit Lösungen](/N1/1/P1_1_Netzwerk-Einteilung_Loesung.png)

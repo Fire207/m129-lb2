@@ -24,12 +24,12 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Erstellen Sie **acht gleichgrosse Subnetze** - für jede Abteilung eines.
 
 
-# Lösung
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Subnetting-Berechnung
 
-### Anzahl und Größe der Subnetze
+### 1.1 Anzahl und Größe der Subnetze
 
 - **Benötigt:** 8 Subnetze  
 - **Berechnung:**  
@@ -44,7 +44,7 @@ Hier folgen meine Beweise in Form von Screenshots und Erklärungen:
   $2^{32-27} = 32$  
   IP-Adressen, davon 30 nutzbare Hostadressen.
 
-### Subnetz-Übersicht
+### 1.2 Subnetz-Übersicht
 
 | Subnetz | Netzadresse      | Subnetzmaske        | Nutzbare IPs                  | Broadcastadresse      |
 |---------|------------------|---------------------|-----------------------------|----------------------|
@@ -61,9 +61,9 @@ Diese Tabelle zeigt nur, wie die Subnetzmasken aufgeteilt sind in Netzadresse un
 
 [Excel-Sheet mit Lösungen](/N1/2/P1_2_Netzwerk-Einteilung_Loesung.xlsx)
 
-Hier sind ein paar Screenshots, die als Beweis der Lösung dienen sollen, falls die Excel-Datei nicht geöffnet werden kann. 
+Hier sind ein paar Screenshots, die als Beweis der Lösung dienen sollen, falls die Excel-Datei nicht geöffnet werden können. 
 
-Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert wurden: 
+Hier der Beweis der Excel-Tabellen, dass die Netzwerke und die PCs korrekt konfiguriert wurden: 
 ![Excel Screenshot 1 von 4](/N1/2/P1_2_Netzwerk-Einteilung_Loesung-1-4.png)
 ![Excel Screenshot 2 von 4](/N1/2/P1_2_Netzwerk-Einteilung_Loesung-2-4.png)
 ![Excel Screenshot 3 von 4](/N1/2/P1_2_Netzwerk-Einteilung_Loesung-3-4.png)
@@ -73,7 +73,7 @@ Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert 
 
 ## 2. Umsetzung in Filius
 
-### Umgesetzte Schritte im Überblick
+### 2.1 Umgesetzte Schritte im Überblick
 
 1. **Vorlage und Netzwerkplan öffnen:**  
    Filius-Vorlage herunterladen und öffnen.  
@@ -100,7 +100,7 @@ Um die Funktionalität und die korrekte Konfiguration des Netzwerks zu belegen, 
 
 ### 3.1 Funktionstest (Testing)
 
-#### Ping-Tests innerhalb eines Subnetzes
+#### 3.1.1 Ping-Tests innerhalb eines Subnetzes
 
 Es wurde sichergestellt, dass Computer im gleichen Subnetz sich gegenseitig erreichen können.
 

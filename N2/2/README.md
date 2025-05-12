@@ -24,7 +24,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Erstellen Sie **acht gleichgrosse Subnetze** - für jede Abteilung eines.
 
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Subnetting-Berechnung
@@ -129,13 +129,13 @@ Der Ping-Test funktioniert in allen Abteilungen. Innerhalb und zwischen Subnetze
 ---
 
 ## 7. Formative Fragen
-### Wieviele freie IP-Adressen gibt es in der Abteilung Marketing?
+### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Marketing?
 
 In der Abteilung Marketing habe ich das Subnetz `37.105.97.128/25` konfiguriert. Dieses Subnetz bietet insgesamt 128 IP-Adressen, wovon 126 nutzbare Host-Adressen zur Verfügung stehen (Network-ID und Broadcast-Adresse fallen weg). Aktuell habe ich drei IP-Adressen vergeben: eine für das Router-Interface (`37.105.97.129`) und zwei für die PCs (`37.105.97.130` und `37.105.97.131`). Somit bleiben **123 freie IP-Adressen** in der Abteilung Marketing.
 
 ---
 
-### Eine neue Mitarbeiterin wird in der Abteilung Marketing eingestellt. Welche Netzwerkkonfiguration erhält sie?
+### 2. Eine neue Mitarbeiterin wird in der Abteilung Marketing eingestellt. Welche Netzwerkkonfiguration erhält sie?
 
 Die neue Mitarbeiterin in der Marketing-Abteilung würde folgende Netzwerkkonfiguration erhalten:
 
@@ -146,13 +146,13 @@ Die neue Mitarbeiterin in der Marketing-Abteilung würde folgende Netzwerkkonfig
 
 ---
 
-### Ist das Netzwerk-Design sinnvoll?
+### 3. Ist das Netzwerk-Design sinnvoll?
 
 Ja, ich finde das Netzwerk-Design sinnvoll. Die Aufteilung des IP-Bereichs `37.105.96.0/22` in acht gleich große Subnetze mit je 126 nutzbaren Host-Adressen ermöglicht eine klare Trennung zwischen den Abteilungen und bietet gleichzeitig ausreichend Adressen für jede Abteilung. Die zentrale Router-Topologie ist für ein mittelgrosses Unternehmen angemessen und die gewählte Subnetzmaske (/25) bietet einen guten Kompromiss zwischen Netzwerkgröße und Management-Overhead. Die konsistente Namenskonvention erleichtert zudem die Administration des Netzwerks, falls Änderungen durchgeführt werden müssen.
 
 ---
 
-### Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
 
 Für eine Optimierung meines Netzwerk-Designs würde ich folgende Verbesserungen vorschlagen:
 
@@ -164,7 +164,7 @@ Für eine Optimierung meines Netzwerk-Designs würde ich folgende Verbesserungen
 
 ---
 
-### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
 
 Für einen fundierteren Optimierungsvorschlag bräuchte ich folgende zusätzliche Informationen:
 
@@ -172,7 +172,7 @@ Für einen fundierteren Optimierungsvorschlag bräuchte ich folgende zusätzlich
 - **Anwendungsanforderungen:** Welche spezifischen Anwendungen werden in jeder Abteilung genutzt und welche Bandbreitenanforderungen haben sie?
 - **Sicherheitsanforderungen:** Welche Abteilungen arbeiten mit besonders sensiblen Daten und benötigen erhöhte Sicherheitsmaßnahmen?
 - **Standorte und Gebäude:** Sind alle Abteilungen im selben Gebäude oder verteilen sie sich auf mehrere Standorte?
-- **Vorhandene Hardware:** Welche Netzwerkgeräte sind bereits vorhanden und könnten weiterverwendet werden?
+- **Vorhandene Hardware:** Welche genaueren Netzwerkgeräte sind bereits vorhanden und könnten weiterverwendet werden?
 - **Budget:** Welche finanziellen Mittel stehen für mögliche Netzwerk-Optimierungen zur Verfügung?
 - **Verfügbarkeitsanforderungen:** Wie kritisch ist die ständige Netzwerkverfügbarkeit für das Unternehmen?
 

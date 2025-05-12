@@ -17,7 +17,7 @@ Sie erhalten ein virtuelles Netzwerk als Filiusdatei. Auf den ersten Blick kommt
 -   Zusätzlich halten Sie die **gefundenen Fehler und deren Behebung** in der separaten Tabelle fest.
 - Nachdem Sie sämtliche Fehler gefunden haben, testen Sie Ihr Lösungsfile mit dem Coach/Lehrer (Live-Demo)
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Excel-Sheet
@@ -32,7 +32,7 @@ Ich löste die Excel-Aufgabe so gut es ging und packe hier die [Excel-Sheet mit 
 ## 2. Fehlersuche bei der Filius-Aufgabe
 Bei der Filius-Aufgabe geht es daurm, dass ich Fehler vom Netzwerk suchen muss und alle Computer und Netzwerkgeräte richtig konfigurieren muss. Ich habe dafür
 
-### 1. Auflistung gefundene Fehler (und Korrekturen) für die einzelnen Aufgaben
+### 2.1 Auflistung gefundene Fehler (und Korrekturen) für die einzelnen Aufgaben
 
 | **Gerät / Bereich**        | **Gefundener Fehler, ausgeführte Korrektur**                                                                 |
 |----------------------------|--------------------------------------------------------------------------------------------------------------|
@@ -50,7 +50,7 @@ Bei der Filius-Aufgabe geht es daurm, dass ich Fehler vom Netzwerk suchen muss u
 
 ---
 
-### 2. Fehlersuche Journal
+### 2.2 Fehlersuche Journal
 
 | **Ausgeführter Test**          | **Beobachtetes Resultat / (Ausgeführte Korrektur)**                                                      |
 |-------------------------------|-----------------------------------------------------------------------------------------------------------|
@@ -65,12 +65,12 @@ Bei der Filius-Aufgabe geht es daurm, dass ich Fehler vom Netzwerk suchen muss u
 
 ---
 
-### 3. Screenshots als Beweis, dass es funktioniert
-#### Innerhalb des Subnetzes: 
+### 2.3 Screenshots als Beweis, dass es funktioniert
+#### 2.3.1 Innerhalb des Subnetzes: 
 ![Ping innerhalb vom Subnetz](/N1/4/P1_4_Filius-Ping-Test-PC2-zu-PC3.png)
 Erklärung: Der Ping-Test zwischen PC02 und PC03 im ersten Subnetz war erfolgreich. 
 
-#### Ausserhalb von Subnetzen: 
+#### 2.3.2 Ausserhalb von Subnetzen: 
 ![Ping zwischen Subnetzen 1](/N1/4/P1_4_Filius-Ping-Test-PC2-zu-PC10.png)
 Erklärung: Der Ping-Test zwischen PC02 (Subbnetz 1) und PC10 (Subnetz 2) war erfolgreich.
 

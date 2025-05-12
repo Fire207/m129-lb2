@@ -31,7 +31,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Vom ISP erhalten sie den IP-Range: **34.112.98.0 /24**
 - Erstellen Sie **unterschiedlich grosse Subnetze** - für jede Abteilung eines, plus noch das **Transfernetz**.
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Analyse der Anforderungen und Vorgehen
@@ -47,7 +47,7 @@ Ich nutze **VLSM** (Variable Length Subnet Masking), um den Adressraum effizient
 
 ## 2. Subnetting-Berechnung
 
-### Bedarfsanalyse und Netzgrößen
+### 2.1 Bedarfsanalyse und Netzgrößen
 
 | Abteilung    | Gerätebedarf | +Gateway | Benötigte nutzbare IPs | Kleinste Netzgröße (2^n) | Subnetzmaske      | CIDR |
 |--------------|-------------|----------|------------------------|--------------------------|-------------------|------|
@@ -57,7 +57,7 @@ Ich nutze **VLSM** (Variable Length Subnet Masking), um den Adressraum effizient
 
 ---
 
-### Subnetzvergabe (vom größten zum kleinsten, "gleich anschliessend")
+### 2.2 Subnetzvergabe (vom größten zum kleinsten, "gleich anschliessend")
 
 | Netzwerk     | Netzwerk-ID (CIDR)   | Subnetzmaske        | Gesamtadressen | Nutzbare IPs | Erste nutzbare IP (Gateway) | Letzte nutzbare IP | Broadcast-Adresse   |
 |--------------|----------------------|---------------------|----------------|--------------|----------------------------|--------------------|---------------------|
@@ -90,7 +90,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ## 5. Geräte- und IP-Konfiguration
 
-### Router Konfiguration:
+### 5.1 Router Konfiguration:
 *   **Router-Produktion:**
     *   Interface Produktion: 34.112.98.1/26
     *   Interface Transfernetz: 34.112.98.65/30
@@ -98,7 +98,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
     *   Interface Verkauf: 34.112.98.69/27
     *   Interface Transfernetz: 34.112.98.66/30
 
-### Endgeräte Konfiguration:
+### 5.2 Endgeräte Konfiguration:
 
 | Gerät        | IP-Adresse | Subnetzmaske       | Gateway      | Subnetz     |
 |--------------|------------|--------------------|--------------|-------------|
@@ -111,7 +111,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 | Router-Produktion (Transfer)| 34.112.98.81     | 255.255.255.252 | Router-Verkauf        |
 | Router-Verkauf (Transfer)   | 34.112.98.82     | 255.255.255.252 | Router-Produktion     |
 
-### Routingtabelle RT-01
+### 5.3 Routingtabelle RT-01
 
 | Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | Typ      |
 |--------------------|---------------------|--------------------|----------|
@@ -122,7 +122,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ---
 
-### Routingtabelle ISP-Router
+### 5.4 Routingtabelle ISP-Router
 
 | Ziel-Netzwerk      | Subnetzmaske        | Gateway (Next Hop) | Typ      |
 |--------------------|---------------------|--------------------|----------|
@@ -169,6 +169,7 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 ![Routing für Router RT-01 konfiguriert](/N2/3/P2_3_RT-01_Routing-Konf.png)
 
 **Erklärung**: Hier konfigurierte ich das Routing für den RT-01 Router. Das ist der Router, welches für die Verbindung zwischen den beiden Abteilungen "Produktion" und "Verkauf" zuständig ist.
+
 ![Routing für ISP-Router konfiguriert](/N2/3/P2_3_ISP_Routing-Konf.png)
 
 **Erklärung**: Hier konfigurierte ich das Routing für den ISP-Router, damit die Geräte, unabhängig vom Subnetz, ins Internet gehen können. 
@@ -181,10 +182,10 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 
 ## 8. Formative Fragen
 
-### Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?  
+### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Verkauf?  
 → In der Abteilung **Verkauf** gibt es **keine freien nutzbaren IP-Adressen** mehr. Das Subnetz umfasst 14 nutzbare IPs (von 34.112.98.65 bis 34.112.98.78), von denen **eine für den Gateway** und **13 für Geräte** vergeben wurden. Das Subnetz ist somit voll ausgelastet. 
 
-### Ist ein mögliches Wachstum der Firma berücksichtigt?
+### 2. Ist ein mögliches Wachstum der Firma berücksichtigt?
 → Ja, das Netzwerkdesign berücksichtigt begrenzendes Wachstum: 
    - **Produktion**: 27 freie IPs
    - **Verkauf**: 0 freie IPs
@@ -192,14 +193,14 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
   
   Für grössere Erweiterungen müssen jedoch neue Subnetze im freien Adressbereich angelegt werden. 
 
-### Ist das Netzwerk-Design sinnvoll?  
+### 3. Ist das Netzwerk-Design sinnvoll?  
 → Ja, VLSM (Variable Length Subnet Masking) ist effizient, die Trennung erhöht Sicherheit und Übersichtlichkeit. **/30-Subnetz für Transfernetz** spart Adressen und ist praxistauglich. 
 
-### Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?  
+### 4. Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?  
 - Für größere Netzwerke: dynamisches Routing (OSPF), DHCP-Server, ACLs, ggf. größere Subnetze für Wachstum.
 - VLANs könnten die logische Trennung erweitern. 
 
-### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?  
+### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?  
 - **Wachstumsprognosen**: Wie viele neue Geräte pro Abteilung sind in den nächsten 3-5 Jahren geplant?
 - **Sicherheitsrichtlinien**: Gibt es spezielle Daten oder Compliance-Vorgaben, die isoliert werden müssen?
 - **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades zur Verfügung?

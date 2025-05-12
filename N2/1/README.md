@@ -23,7 +23,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Vom ISP erhalten sie den IP-Range: **133.95.48.0 /23**
 - Erstellen Sie **vier gleichgrosse Subnetze** - für jede Abteilung eines.
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Subnetting-Berechnung
@@ -59,7 +59,6 @@ Um vier gleich große Subnetze zu erhalten:
 Ich löste die Excel-Aufgabe so gut es ging und packe hier die [Excel-Sheet mit Lösungen](/N2/1/P2_1_Netzwerk-Einteilung_Loesung.xlsx) und ein paar Screenshots als Beweise, im Fall wenn die Excel-Datei nicht funktionieren sollte: 
 ![Excel Screenshot 1 von 2](/N2/1/P2_1_Netzwerk-Einteilung_Loesung-1-2.png)
 ![Excel Screenshot 2 von 2](/N2/1/P2_1_Netzwerk-Einteilung_Loesung-2-2.png)
-
 
 
 ---
@@ -116,31 +115,31 @@ Der Ping-Test funktioniert in allen Abteilungen. Innerhalb und zwischen Subnetze
 ---
 
 ## 7. Aufgetretene Fehler
-### 1. Port einschalten
+### 1. Port einschalten: 
 Bei einem Fehler wunderte ich mich, warum das Netzwerk nicht richtig funktioniert. Es stellt sich heraus, dass ich die Ports beim Router noch nicht einschaltete. Als mir das bewusst wurde, war mir klar, wo der Übeltäter war. 
 ![Der aufgetretener Fehler zeigte war, dass ich die Ports nicht einschaltete](/N2/1/Port%20einschalten.png)
 
 ## 8. Formative Fragen
 
-### Wieviele freie IP-Adressen gibt es in der Abteilung Einkauf?
+### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Einkauf?
 
 In der Abteilung Einkauf habe ich das Subnetz `133.95.49.128/25` konfiguriert. Dieses Subnetz umfasst insgesamt 128 IP-Adressen, wovon 126 nutzbar sind (Network-ID und Broadcast-Adresse fallen weg). Ich habe drei IPs vergeben: eine für das Router-Interface (`133.95.49.129`) und zwei für die PCs (`133.95.49.130` und `133.95.49.140`). Somit verbleiben **123 freie IP-Adressen** in der Abteilung Einkauf.
 
 ---
 
-### Ist ein mögliches Wachstum der Firma berücksichtigt?
+### 2. Ist ein mögliches Wachstum der Firma berücksichtigt?
 
 Ja, ich habe bei meinem Design ein deutliches Wachstum der Firma berücksichtigt. Mit jeweils 126 nutzbaren IP-Adressen pro Subnetz und aktuell nur 2-3 genutzten Adressen pro Abteilung biete ich sehr viel Spielraum für zukünftige Erweiterungen. Der Bereich `133.95.48.0/23` wurde zwar in vier gleich große Subnetze aufgeteilt, aber jedes dieser Subnetze kann eine deutliche Vergrößerung der Abteilungen auffangen.
 
 ---
 
-### Ist das Netzwerk-Design sinnvoll?
+### 3. Ist das Netzwerk-Design sinnvoll?
 
 Ich finde das Netzwerk-Design grundsätzlich sinnvoll. Die logische Trennung nach Abteilungen (GL, Buchhaltung, Verkauf, Einkauf) mit je einem eigenen Subnetz ermöglicht eine klare Struktur und vereinfacht die Administration. Die zentralisierte Router-Topologie mit dem RT-001 als Mittelpunkt ist eine zuverlässige und bewährte Lösung für kleine bis mittelgroße Unternehmen. Die gewählte Subnetzmaske (/25) bietet genügend IP-Adressen für jede Abteilung und die Namenskonvention mit Bezug zur IP-Adresse erleichtert das Management.
 
 ---
 
-### Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
 
 Für eine optimierte Version meines Netzwerk-Designs würde ich folgende Verbesserungen vorschlagen:
 
@@ -152,7 +151,7 @@ Für eine optimierte Version meines Netzwerk-Designs würde ich folgende Verbess
 
 ---
 
-### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
 
 Für einen detaillierteren Optimierungsvorschlag bräuchte ich folgende zusätzliche Informationen:
 

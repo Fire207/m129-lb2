@@ -63,7 +63,11 @@ Ich möchte darauf hinweisen, dass es sich hierbei nicht um fertige Lösungen ha
 <br>
 
 
+## Anhang
 
+- [Excel-Sheet mit Netzwerkaufteilung](/N2/4/P2_4_Netzwerk-Einteilung_Loesung.xlsx)
+- [Cisco Packet Tracer Lösungsdatei](/)
+- Screenshots der Konfiguration und Ping-Tests (siehe oben)
 
 ---
 
@@ -71,6 +75,6 @@ Ich möchte darauf hinweisen, dass es sich hierbei nicht um fertige Lösungen ha
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 ---

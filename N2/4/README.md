@@ -33,7 +33,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Erstellen Sie **unterschiedlich grosse Subnetze** - für jede Abteilung eines, plus noch das **Transfernetz** (insgesamt 5).
 
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Analyse der Anforderungen und Vorgehen
@@ -53,7 +53,7 @@ Dazu verwende ich **VLSM** (Variable Length Subnet Masking), um den Adressraum e
 
 ## 2. Subnetting-Berechnung
 
-### Bedarfsanalyse und Netzgrößen
+### 2.1 Bedarfsanalyse und Netzgrößen
 
 | Abteilung    | Gerätebedarf | +Gateway | Benötigte nutzbare IPs | Kleinste Netzgröße (2^n) | Subnetzmaske      | CIDR |
 |--------------|-------------|----------|------------------------|--------------------------|-------------------|------|
@@ -65,7 +65,7 @@ Dazu verwende ich **VLSM** (Variable Length Subnet Masking), um den Adressraum e
 
 ---
 
-### Subnetzvergabe (vom größten zum kleinsten, "gleich anschliessend")
+### 2.2 Subnetzvergabe (vom größten zum kleinsten, "gleich anschliessend")
 
 | Netzwerk     | Netzwerk-ID (CIDR)   | Subnetzmaske        | Gesamtadressen | Nutzbare IPs | Erste nutzbare IP (Gateway) | Letzte nutzbare IP | Broadcast-Adresse   |
 |--------------|----------------------|---------------------|----------------|--------------|----------------------------|--------------------|---------------------|
@@ -100,7 +100,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ## 5.  Endgeräte-Konfiguration und Routing-Tabellen
 
-### Endgeräte Konfiguration:
+### 5.1 Endgeräte Konfiguration:
 
 | Gerät        | IP-Adresse | Subnetzmaske       | Gateway      | Subnetz     |
 |--------------|------------|--------------------|--------------|-------------|
@@ -121,7 +121,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ---
 
-### Router RT-01  
+### 5.2 Router RT-01  
 
 | Zielnetzwerk      | Subnetzmaske        | Next Hop          | Typ      |
 |--------------------|---------------------|-------------------|----------|
@@ -134,7 +134,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 
 ---
 
-### ISP-Router  
+### 5.3 ISP-Router  
 
 | Zielnetzwerk      | Subnetzmaske        | Next Hop          | Typ      |
 |--------------------|---------------------|-------------------|----------|
@@ -181,19 +181,19 @@ Sobald ich diese entsprechend konfigurierte, funktionieren die Verbindungen nun 
 
 ## 8. Formative Fragen
 
-### Wieviele freie IP-Adressen gibt es in der Abteilung Betrieb?
+### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Betrieb?
 
 Im Subnetz der Abteilung **Betrieb** (219.60.30.0/25) stehen insgesamt 126 nutzbare IP-Adressen zur Verfügung. Da 85 Geräte + 1 Gateway angeschlossen sind und eine IP-Adresse für das Gateway benötigt wird, sind exakt **40 freie IP-Adressen** in diesem Subnetz noch verfügbar.
 
 ---
 
-### Ist ein mögliches Wachstum der Firma berücksichtigt?
+### 2. Ist ein mögliches Wachstum der Firma berücksichtigt?
 
 Ja, das Netzwerkdesign berücksichtigt Wachstum. Besonders die großen Subnetze (Betrieb und Einkauf) bieten mit jeweils über 40 freien IP-Adressen ausreichend Reserve für neue Geräte oder zukünftige Erweiterungen. Auch die anderen Abteilungen haben noch freie Adressen. Sollte das Unternehmen stark wachsen, können im unbenutzten Bereich des /23-Netzes weitere Subnetze hinzugefügt werden.
 
 ---
 
-### Ist das Netzwerk-Design sinnvoll?
+### 3. Ist das Netzwerk-Design sinnvoll?
 
 Ja, das Design ist sinnvoll:
 - **VLSM** sorgt für eine effiziente und flexible Nutzung des Adressraums.
@@ -203,24 +203,24 @@ Ja, das Design ist sinnvoll:
 
 ---
 
-### Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
 
-- **DHCP-Server** könnten die Verwaltung der IP-Adressen vereinfachen.
-- **VLANs** für zusätzliche logische Trennung und Sicherheit. Könnte man, muss man aber nicht. 
+- **DHCP-Server** könnten die Verwaltung der IP-Adressen vereinfachen. Es kommt aber auf die Entscheidung der Firma drauf an, ob sie die IPs statisch vergeben oder einen DHCP-Server brauchen würden. 
+- **VLANs** für zusätzliche logische Trennung und Sicherheit. Wäre vielleicht in der Zukunft eine sinnvollere Methode, falls die Firma wachsen würde und Abtrennungen im Netzwerk benötigt werden. 
 - **Redundante Router- oder Switch-Verbindungen** für höhere Ausfallsicherheit.
 - **Dynamisches Routing** (z.B. OSPF) für größere, dynamische Netzwerke.
 - **Monitoring- und Logging-Systeme** für bessere Fehlerdiagnose und Netzwerksicherheit.
 
 ---
 
-### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
 
 - **Wachstumsprognosen**: Wie viele neue Geräte werden in den nächsten Jahren pro Abteilung erwartet?
 - **Sicherheitsanforderungen**: Gibt es spezielle Compliance-Vorgaben oder sensible Daten, die besonders geschützt werden müssen?
 - **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades oder Netzwerkerweiterungen zur Verfügung?
 - **Verfügbarkeitsanforderungen**: Wie kritisch ist die Netzwerkverfügbarkeit für das Unternehmen?
 - **Geplante Anwendungen**: Werden bandbreitenintensive oder latenzkritische Dienste (z.B. VoIP, Videokonferenzen) genutzt?
-- **Standortverteilung**: Sind alle Abteilungen am selben Standort oder gibt es Außenstellen?
+- **Standortverteilung**: Sind alle Abteilungen am selben Standort oder gibt es Außenstellen? 
 
 ---
 

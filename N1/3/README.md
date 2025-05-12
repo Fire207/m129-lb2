@@ -27,12 +27,12 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Namenskonvention (gemäss Netzwerkplan)
 
 
-# Lösungen
+# Meine Lösung
 Hier folgen meine Beweise in Form von Screenshots und Erklärungen: 
 
 ## 1. Subnetting-Berechnung
 
-### Anzahl und Größe der Subnetze
+### 1.1 Anzahl und Größe der Subnetze
 
 *Benötigt:* 4 Subnetze  
 *Berechnung:*  
@@ -47,7 +47,7 @@ Neu: /28 (255.255.255.240)
 $2^{32-28} = 16$  
 IP-Adressen, davon 14 nutzbare Hostadressen.
 
-### Subnetz-Übersicht
+### 1.2 Subnetz-Übersicht
 
 | Subnetz | Netzadresse      | Subnetzmaske        | Nutzbare IPs                  | Broadcastadresse      |
 |---------|------------------|---------------------|-------------------------------|----------------------|
@@ -55,6 +55,8 @@ IP-Adressen, davon 14 nutzbare Hostadressen.
 | 2       | 25.30.120.16     | 255.255.255.240 (/28) | 25.30.120.17 – 25.30.120.30  | 25.30.120.31         |
 | 3       | 25.30.120.32     | 255.255.255.240 (/28) | 25.30.120.33 – 25.30.120.46  | 25.30.120.47         |
 | 4       | 25.30.120.48     | 255.255.255.240 (/28) | 25.30.120.49 – 25.30.120.62  | 25.30.120.63         |
+
+### 1.3 Excel-Sheets
 
 Diese Tabelle zeigt nur, wie die Subnetzmasken aufgeteilt sind in Netzadresse und Broadcastadresse. Die eigentliche Lösung steht in dieser Excel-Lösungs-File: 
 
@@ -68,7 +70,7 @@ Hier der Beweis auf Filius, dass die Netzwerke und die PCs korrekt konfiguriert 
 
 ## 2. Umsetzung in Filius
 
-### Umgesetzte Schritte im Überblick
+### 2.1 Umgesetzte Schritte im Überblick
 
 1. **Vorlage und Netzwerkplan öffnen:**  
    Filius-Vorlage herunterladen und öffnen.  
@@ -91,7 +93,7 @@ Screenshot der aktuellen Konfiguration:
 #### Erklärung:
 In dieser Filius-Konfiguration wurden die IP-Adressen für die PCs in den jeweiligen Subnetzen festgelegt. Beispielsweise hat PC-3 im Subnetz "Buchhaltung" die IP 25.50.120.3 mit einem Gateway von 25.50.120.1.
 
-### Routingtabelle: 
+### 2.2 Routingtabelle: 
 ![Aktuelle Routingtabelle](/N1/3/P1_3_Filius_Aktuelle-Routingtabelle.png)
 
 #### Erklärung:
@@ -111,7 +113,7 @@ PC-2 pingt PC-3: Antwort erhalten und umgekehrt
 
 ---
 
-### Ping-Tests zwischen Subnetzen
+### 3.1 Ping-Tests zwischen Subnetzen
 
 Es wurde geprüft, dass Computer aus unterschiedlichen Subnetzen sich nur über den Router erreichen können.
 
@@ -129,22 +131,20 @@ Somit funktioniert dieses Netzwerk einwandfrei.
 
 ## 4. Formative Fragen zur Doku
 
-### Netzwerk mit vier gleich großen Subnetzen im letzten Oktett – Meine Antworten auf formative Fragen
-
-#### Wieviele freie IP-Adressen gibt es in der Abteilung Buchhaltung?
+#### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Buchhaltung?
 
 In der Abteilung Buchhaltung verwende ich das Subnetz 25.30.120.32/28. Dieses Subnetz bietet insgesamt 16 IP-Adressen (berechnet als 
 2<sup>32</sup> − 2<sup>28</sup> = 16). Da ich eine Adresse für den Router reserviere (25.30.120.32), bleiben 14 freie IP-Adressen für Endgeräte übrig.
 
-#### Ist ein mögliches Wachstum der Firma berücksichtigt?
+#### 2. Ist ein mögliches Wachstum der Firma berücksichtigt?
 
 Nein, ich habe im aktuellen Netzwerkdesign kein zukünftiges Wachstum eingeplant. Mit vier Subnetzen und jeweils 14 nutzbaren Adressen pro Subnetz stoße ich schnell an Grenzen. Sollte die Firma wachsen und mehr Abteilungen oder Geräte benötigen, müsste ich das Netzwerkdesign überarbeiten.
 
-#### Ist das Netzwerk-Design sinnvoll?
+#### 3. Ist das Netzwerk-Design sinnvoll?
 
 Ich finde, das Netzwerkdesign erfüllt die aktuellen Anforderungen: Es gibt vier gleich große Subnetze, die erste IP-Adresse jedes Subnetzes ist für den Router reserviert, und die Endgeräte bekommen die nächsten Adressen. Allerdings ist das Design nicht zukunftssicher (siehe vorherige Antwort). Die Wahl von /28-Subnetzen ist nur dann sinnvoll, wenn ich sicher bin, dass nicht mehr Geräte benötigt werden.
 
-#### Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
+#### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
 
 Ja, ich habe mehrere Verbesserungsvorschläge:
 
@@ -152,7 +152,7 @@ Ja, ich habe mehrere Verbesserungsvorschläge:
 *   **VLANs:** Mit VLANs (Virtual LANs) kann ich Abteilungen logisch trennen, ohne die Subnetzstruktur zu verändern. So kann ich mehr Geräte in einem Subnetz unterbringen und sie trotzdem voneinander isolieren.
 *   **Dynamische IP-Adressvergabe (DHCP):** Ein DHCP-Server würde die IP-Adressvergabe automatisieren, die Konfiguration vereinfachen und Fehler vermeiden.
 
-#### Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
+#### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?
 
 Um mein Netzwerkdesign gezielt zu optimieren, wären für mich folgende Informationen hilfreich:
 
