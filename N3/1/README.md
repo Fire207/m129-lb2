@@ -31,6 +31,8 @@ Das Netzwerklayout ist für alle Aufgaben identisch:
 Dieser Abschnitt der Dokumentation beschreibt die identifizierten Fehler in den 5 kommenden Filius-Aufträgen, sowie die durchgeführten Korrekturen, um die Funktionalität wiederherzustellen. 
 Die Lösungsdateien befinden sich im Lösungsordner und haben das "Loesung" am Ende jeder Datei. 
 
+Die Darstellung der Screenshots in den Tabellen könnte etwas grösser sein. Wenn man auf diese Bilder klickt, werden sie in einem neuen Tab geöffnet. Die Bilder werden im neuen Tab dann einzeln grösser erscheinen. 
+
 ## 1. Übersicht: Fehler, Korrekturen & Screenshots
 
 | **Auftrag**                | **Fehlerbeschreibung**                                                                                       | **Korrektur**                                                        | **Screenshot Fehler**                                   | **Screenshot Korrektur / Test**                        |
@@ -50,18 +52,14 @@ Die Lösungsdateien befinden sich im Lösungsordner und haben das "Loesung" am E
 | Netzwerk-Fehler-1.fls  | Ping von PC_NW1-4 zu PC_NW3-2                  | Ping fehlgeschlagen.                                                                        |                                                     |
 |                        | IP-Konfiguration PC_NW1-4 überprüft            | Subnetzmaske war 255.255.255.0 statt 255.255.255.192. Korrigiert.                           | ![Falsche Subnetzmaske](/N3/1/P3_1_Nr1_Fehler-gefunden.png)  |
 |                        | Ping erneut                                    | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr1_Ping-Tests-zwischen-PCs.png)     |
-|------------------------|------------------------------------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | Netzwerk-Fehler-2.fls  | Ping von PC_NW1-4 zum Gateway                  | Ping fehlgeschlagen.                                                                        |                                                     |
 |                        | Gateway-Konfiguration PC_NW1-4 überprüft       | Gateway war 192.168.1.2 statt 192.168.1.1. Korrigiert.                                      | ![Falsches Gateway](/N3/1/P3_1_Nr2_Fehler-gefunden.png)      |
 |                        | Ping erneut                                    | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr2_Ping-Tests-zwischen-PCs.png)     |
-|------------------------|------------------------------------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | Netzwerk-Fehler-3.fls  | IP-Adresse von PC_NW1_1 überprüft              | APIPA-Adresse (169.254.1.1) entdeckt.                                                       | ![APIPA-Adresse](/N3/1/P3_1_Nr3_Fehler-gefunden.png)         |
 |                        | IP-Adresse geändert                            | Neue IP: 192.168.1.11 gesetzt.                                                             |                                                     |
 |                        | Ping-Test                                      | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr3_Ping-Tests-zwischen-PCs.png)     |
-|------------------------|------------------------------------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | Netzwerk-Fehler-4.fls  | Routingtabelle Router_NW2 überprüft            | Subnetzmaske war 255.255.255.252 statt 255.255.255.192. Korrigiert.                         | ![Routing-Fehler](/N3/1/P3_1_Nr4_Fehler-gefunden.png)        |
 |                        | Ping-Test zwischen Subnetzen                   | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr4_Ping-Tests-zwischen-PCs.png)     |
-|------------------------|------------------------------------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | Netzwerk-Fehler-5.fls  | Schnittstellen Router_NW2 überprüft            | Fehlerhafte Schnittstellen entdeckt.                                                        | ![Router-Fehler](/N3/1/P3_1_Nr5_Fehler-gefunden.png)<br>![Schnittstellen-Fehler](/N3/1/P3_1_Nr5_Schnittstellen-Fehler.png) |
 |                        | Schnittstellen entfernt und neu hinzugefügt    | Korrekte Konfiguration hergestellt.                                                         |                                                     |
 |                        | Ping-Test                                      | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr5_Ping-Tests-zwischen-PCs.png)     |
@@ -71,7 +69,7 @@ Die Lösungsdateien befinden sich im Lösungsordner und haben das "Loesung" am E
 
 ## 3. Fazit
 
-Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei. Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt.
+Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei. Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt. Obwohl das Netzwerklayout bei allen 5 Aufgaben gleich aussah, unterschieden sich die Probleme nur pro Gerät. Mir machte es Spass den Problemen auf den Grund zu gehen und diese zu lösen. 
 
 ---
 
