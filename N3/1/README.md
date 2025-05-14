@@ -49,10 +49,10 @@ Die Darstellung der Screenshots in den Tabellen könnte etwas grösser sein. Wen
 
 | **Auftrag**            | **Test / Schritt**                             | **Beobachtung / Korrektur**                                                                 | **Screenshot**                                      |
 |------------------------|------------------------------------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------------|
-| Netzwerk-Fehler-1.fls  | Ping von PC_NW1-4 zu PC_NW3-2                  | Ping fehlgeschlagen.                                                                        |                                                     |
+| Netzwerk-Fehler-1.fls  | Ping von PC_NW1-4 zu PC_NW3-2                  | Ping fehlgeschlagen.                                                                        | (Kein Screenshot vorhanden)                                                    |
 |                        | IP-Konfiguration PC_NW1-4 überprüft            | Subnetzmaske war 255.255.255.0 statt 255.255.255.192. Korrigiert.                           | ![Falsche Subnetzmaske](/N3/1/P3_1_Nr1_Fehler-gefunden.png)  |
 |                        | Ping erneut                                    | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr1_Ping-Tests-zwischen-PCs.png)     |
-| Netzwerk-Fehler-2.fls  | Ping von PC_NW1-4 zum Gateway                  | Ping fehlgeschlagen.                                                                        |                                                     |
+| Netzwerk-Fehler-2.fls  | Ping von PC_NW1-4 zum Gateway                  | Ping fehlgeschlagen.                                                                        | (Kein Screenshot vorhanden)                                                    |
 |                        | Gateway-Konfiguration PC_NW1-4 überprüft       | Gateway war 192.168.1.2 statt 192.168.1.1. Korrigiert.                                      | ![Falsches Gateway](/N3/1/P3_1_Nr2_Fehler-gefunden.png)      |
 |                        | Ping erneut                                    | Ping erfolgreich nach Korrektur.                                                            | ![Ping-Test](/N3/1/P3_1_Nr2_Ping-Tests-zwischen-PCs.png)     |
 | Netzwerk-Fehler-3.fls  | IP-Adresse von PC_NW1_1 überprüft              | APIPA-Adresse (169.254.1.1) entdeckt.                                                       | ![APIPA-Adresse](/N3/1/P3_1_Nr3_Fehler-gefunden.png)         |
@@ -69,7 +69,7 @@ Die Darstellung der Screenshots in den Tabellen könnte etwas grösser sein. Wen
 
 ## 3. Fazit
 
-Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei. Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt. Obwohl das Netzwerklayout bei allen 5 Aufgaben gleich aussah, unterschieden sich die Probleme nur pro Gerät. Mir machte es Spass den Problemen auf den Grund zu gehen und diese zu lösen. 
+Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei. Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt. Obwohl das Netzwerklayout bei allen 5 Aufgaben gleich aussah, unterschieden sich die Probleme nur pro Gerät. Mir machte es Spass den Problemen auf den Grund zu gehen und diese zu
 
 ---
 
