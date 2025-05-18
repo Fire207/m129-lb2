@@ -45,16 +45,7 @@ Sie haben festgestellt, dass Ihr lokales Netzwerk zu bestimmten Tageszeiten eine
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
-
-
----
-
-> [⇧ **Zurück zu N3** (Advanced)](N3/)
-
----
-
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
 
 ---

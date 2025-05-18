@@ -98,6 +98,6 @@ Das Netzwerk in Aufgabe N3/3 besteht aus 3 Subnetzen (192.168.0.0/24, 192.168.1.
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 ---

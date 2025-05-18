@@ -28,7 +28,7 @@ Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
 - Vom ISP erhalten sie den IP-Range: **178.19.22.0 /24**
 - Erstellen Sie **unterschiedlich grosse Subnetze** - für jede Abteilung eines, plus noch die **Transfernetze**.
 
-
+# Meine Lösung
 
 **Situations- und Netzwerkplan**
 
@@ -43,6 +43,9 @@ Erstellen Sie für die **IT-Grow Holding** einen IP-Plan mit folgenden Teil-Aufg
 3.  Teilen Sie den **Routerinterfaces IP-Adressen** zu.
 4.  Erstellen Sie die **Routingtabellen** für **Router Haus A** und **Router
     Haus B**.
+
+
+Meine Lösung zum Excel-Sheet befindet sich hier: [Excel-Sheet Lösung](/N3/4/P3_4_Netzwerk-Einteilung_Loesung.xlsx)
 
 
 ### Netzgrössen
@@ -139,5 +142,5 @@ Ich möchte vorsichtig darauf hinweisen, dass es sich hierbei nicht um die final
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 

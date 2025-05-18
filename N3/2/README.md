@@ -90,6 +90,6 @@ Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt (Sieh
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2/)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 ---

@@ -47,16 +47,8 @@ Nachdem Sie nun das LAN der Firma mit den entsprechenden VLAN’s (unterschiedli
 
 ---
 
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
 
 
-
----
-
-> [⇧ **Zurück zu N3** (Advanced)](N3/)
-
----
-
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)
 
 ---
