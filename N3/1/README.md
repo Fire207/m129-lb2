@@ -67,7 +67,49 @@ Die Darstellung der Screenshots in den Tabellen könnte etwas grösser sein. Wen
 
 ---
 
-## 3. Fazit
+## 3. Gerätekonfiguration
+Um die Netzwerkkonfigurationen von den Geräten in diesem Netzwerk genauer zu verstehen, gibt es diese übersichtliche Liste: 
+
+| Netzwerk   | Gerät           | Port         | IP-Adresse      | Subnetzmaske         | Gateway          | Hinweise                 |
+|------------|-----------------|--------------|-----------------|----------------------|------------------|--------------------------|
+| Netzwerk 1 | PC_NW1_1        | -            | 192.168.1.11    | 255.255.255.192      | 192.168.1.1      |                          |
+| Netzwerk 1 | PC_NW1_2        | -            | 192.168.1.12    | 255.255.255.192      | 192.168.1.1      |                          |
+| Netzwerk 1 | PC_NW1_3        | -            | 192.168.1.13    | 255.255.255.192      | 192.168.1.1      |                          |
+| Netzwerk 1 | PC_NW1_4        | -            | 192.168.1.14    | 255.255.255.192      | 192.168.1.1      |                          |
+| Netzwerk 1 | Router_NW1      | Allgemein    | 192.168.1.194   | -                    | -                |                          |
+| Netzwerk 1 | Router_NW1      | Port2        | 192.168.1.1     | 255.255.255.192      | -                | Zu PCs NW1               |
+| Netzwerk 4 | Router_NW1      | Port3        | 192.168.1.193   | 255.255.255.252      | -                | Verbindung zu NW4        |
+| Netzwerk 2 | PC_NW2_1        | -            | 192.168.1.71    | 255.255.255.192      | 192.168.1.65     |                          |
+| Netzwerk 2 | PC_NW2_2        | -            | 192.168.1.71    | 255.255.255.192      | 192.168.1.65     | (vermutlich Tippfehler, evtl. 72?) |
+| Netzwerk 2 | Router_NW2      | Allgemein    | 192.168.1.194   | -                    | -                |                          |
+| Netzwerk 2 | Router_NW2      | Port2        | 192.168.1.65    | 255.255.255.252      | -                | Verbindung zu NW4        |
+| Netzwerk 5 | Router_NW2      | Port3        | 192.168.1.197   | -                    | -                | Verbindung zu NW5        |
+| Netzwerk 3 | PC_NW3_1        | -            | 192.168.1.141   | 255.255.255.192      | 192.168.1.129    |                          |
+| Netzwerk 3 | PC_NW3_2        | -            | 192.168.1.142   | 255.255.255.192      | 192.168.1.129    |                          |
+| Netzwerk 3 | Router_NW3      | Allgemein    | 192.168.1.197   | -                    | -                |                          |
+| Netzwerk 3 | Router_NW3      | Port2        | 192.168.1.198   | 255.255.255.252      | -                | Verbindung zu NW5        |
+| Netzwerk 3 | Router_NW3      | Port3        | 192.168.1.129   | 255.255.255.192      | -                | Zu PCs NW3               |
+
+Somit sollte nun die Konfiguration der Geräte zu diesen Aufgaben übersichtlicher sein. 
+
+---
+
+## 4. Erklärung Routingtabelle
+
+### 4.1 Was ist eine Routingtabelle?
+Routingtabellen werden dazu verwendet, um zu bestimmen, wohin die Datenpakete im Netzwerk weitergeleitet werden, die über ein IP-Netzwerk übertragen werden. Die Routingtabelle dient als Adresszuordnung für Netzwerke. Sie speichert, woher (Quelle) die Datenpakete versendet werden und an wo (Ziel) diese versendet werden. 
+
+### 4.2 Wie funktioniert eine Routingtabelle?
+Die Routingtabelle funktionert so: Jedes Mal, wennn ein Paket über den Router an einen Host in einem anderen Netzwerk weitergeleitet wird, konsultiert der Router die Routing-Tabelle, um die IP-Adresse des Zielrechners und den besten Weg dorthin zu finden. Das Paket wird dann an einen benachbarten Router oder den nächsten in der entsprechenden Tabelle aufgeführten **Hop** weitergeleitet, bis es seine finale Endstation. 
+
+### 4.3. Arten von Routingtabellen
+Es gibt 2 Hauptarten von Routingtabellen, die sich in ihrer Funktionsweise unterscheiden: 
+- **Statische Routen**: Die Einträge werden manuell konfiguriet und bleiben undverändert. Es sei denn, ein Systemadiministrator passt diese an. Diese Methode wird häufig in kleineren Netzwerken oder in Umgebungen mit vorhersehbarem verkehr eingesetzt. 
+- **Dynamische Routingtabelle**: Hier nutzen Router Routing-Protokolle (wie RIP, OSPF oder BGP), um Routen automatisch zu berechnen und bei Änderungen im Netzwerk zu aktualisieren. Diese Methode wird oft in grossen und komplexen Netzwerken verwendet, da diese Technologien flexibler bei der Umsetzung sind. 
+
+---
+
+## 5. Fazit
 
 Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei. Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt. Obwohl das Netzwerklayout bei allen 5 Aufgaben gleich aussah, unterschieden sich die Probleme nur pro Gerät. Mir machte es Spass den Problemen auf den Grund zu gehen und diese zu
 
@@ -76,7 +118,7 @@ Alle Aufgaben zu N3/1 wurden erfolgreich gelöst. Die Netzwerke funktionieren na
 <br>
 
 
-## 4. Anhang
+## 6. Anhang
 
 - Filius-Lösungsdateien: 
   1. [Filius-Lösung_1](/N3/1/Lösungen/Netzwerk-Fehler-1_Loesung.fls)

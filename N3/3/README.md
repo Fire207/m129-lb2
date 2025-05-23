@@ -74,13 +74,52 @@ Im Abschnitt "Fehlersuche Journal" schreibe ich auf, welche Fehler ich gefunden 
 
 ---
 
-## 3. Fazit
+## 3. Gerätekonfiguration
+Um die Netzwerkkonfigurationen von den Geräten in diesem Netzwerk genauer zu verstehen, gibt es diese übersichtliche Liste: 
+
+| Netzwerk   | Gerät         | Port      | IP-Adresse      | Subnetzmaske      | Gateway        |
+|------------|--------------|-----------|-----------------|-------------------|---------------|
+| Netzwerk 1 | Laptop 1     | -         | 192.168.0.10    | 255.255.255.0     | 192.168.0.1   |
+| Netzwerk 1 | Laptop 2     | -         | 192.168.0.20    | 255.255.255.0     | 192.168.0.1   |
+| Netzwerk 1 | Router 1     | Allgemein | 192.168.0.1     | -                 | -             |
+| Netzwerk 1 | Router 1     | Port2     | 192.168.0.1     | 255.255.255.0     | -             |
+| Netzwerk 1 | Router 1     | Port3     | 192.168.1.1     | 255.255.255.0     | -             |
+| Netzwerk 2 | Laptop 1     | -         | 192.168.1.10    | 255.255.255.0     | 192.168.1.1   |
+| Netzwerk 2 | Router 2     | Allgemein | 192.168.2.1     | -                 | -             |
+| Netzwerk 2 | Router 2     | Port2     | 192.168.1.254   | 255.255.255.0     | -             |
+| Netzwerk 2 | Router 2     | Port3     | 192.168.2.1     | 255.255.255.0     | -             |
+| Netzwerk 3 | Laptop 1     | -         | 192.168.2.10    | 255.255.255.0     | 192.168.2.1   |
+| Netzwerk 3 | Laptop 2     | -         | 192.168.2.20    | 255.255.255.0     | 192.168.2.1   |
+
+
+**Warum funktioniert dieses Netzwerk?**: Durch die saubere Trennung der IP-Bereiche, die richtige Vergabe der Gateways und die Verbindung der Netzwerke über Router ist eine fehlerfreie Kommunikation sowohl innerhalb als auch zwischen den Netzwerken gewährleistet.
+
+Somit sollte nun die Konfiguration der Geräte auf dieser Tabelle übersichtlicher sein.
+
+---
+
+## 4. Erklärung Routingtabelle
+
+### 4.1 Was ist eine Routingtabelle?
+Routingtabellen werden dazu verwendet, um zu bestimmen, wohin die Datenpakete im Netzwerk weitergeleitet werden, die über ein IP-Netzwerk übertragen werden. Die Routingtabelle dient als Adresszuordnung für Netzwerke. Sie speichert, woher (Quelle) die Datenpakete versendet werden und an wo (Ziel) diese versendet werden. 
+
+### 4.2 Wie funktioniert eine Routingtabelle?
+Die Routingtabelle funktionert so: Jedes Mal, wennn ein Paket über den Router an einen Host in einem anderen Netzwerk weitergeleitet wird, konsultiert der Router die Routing-Tabelle, um die IP-Adresse des Zielrechners und den besten Weg dorthin zu finden. Das Paket wird dann an einen benachbarten Router oder den nächsten in der entsprechenden Tabelle aufgeführten **Hop** weitergeleitet, bis es seine finale Endstation. 
+
+### 4.3. Arten von Routingtabellen
+Es gibt 2 Hauptarten von Routingtabellen, die sich in ihrer Funktionsweise unterscheiden: 
+- **Statische Routen**: Die Einträge werden manuell konfiguriet und bleiben undverändert. Es sei denn, ein Systemadiministrator passt diese an. Diese Methode wird häufig in kleineren Netzwerken oder in Umgebungen mit vorhersehbarem verkehr eingesetzt. 
+- **Dynamische Routingtabelle**: Hier nutzen Router Routing-Protokolle (wie RIP, OSPF oder BGP), um Routen automatisch zu berechnen und bei Änderungen im Netzwerk zu aktualisieren. Diese Methode wird oft in grossen und komplexen Netzwerken verwendet, da diese Technologien flexibler bei der Umsetzung sind. 
+
+---
+
+## 5. Fazit
 Alle Fehler in Aufgabe N3/3 konnten nun erfolgreich gefunden und behoben werden. Die häufigsten Problemen waren die fehlenden Gateway-Einstellungen bei den Laptops, sowie die fehlkonfigurierte Routing-Infrastruktur (damit ist die Routingtabelle gemeint). Nach der Korrektur der Laptop-Konfigurationen, der Routing-Interfaces und dem einrichten vom statischem Routing, funktioniert das Netzwerk einwandfrei. 
 Das Netzwerk in Aufgabe N3/3 besteht aus 3 Subnetzen (192.168.0.0/24, 192.168.1.0/24 und 192.168.2.0/24), die über zwei Router verbunden sind. Die korrekte Konfigurationen der Routingtabelle sorgen dafür, dass alle 3 Subnetze miteinander verbunden sind und ohne grosse Mühe miteinander kommunizieren können. 
 
 ---
 
-## 4. Anhang
+## 6. Anhang
 
 - Filius-Lösungsdatei:  
   - [Filius-Lösung](/N3/3/Lösung/01_bigmess_Loesung.fls)

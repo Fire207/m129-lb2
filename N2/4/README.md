@@ -76,14 +76,14 @@ Dazu verwende ich **VLSM** (Variable Length Subnet Masking), um den Adressraum e
 | Transfernetz | 219.60.31.253/30      | 255.255.255.252     | 4              | 2            | 34.112.98.81 (R1)          | 34.112.98.82 (R2)  | 34.112.98.83        |
 | **Unbenutzt**| 219.60.31.48-251     | -                   | 208            | -            | -                          | -                  | -                   |
 
-Ich finde es sinnvoller, wenn das Netzwerk ganz hinten vom Kuchenstück ist. Der Grund dafür hängt damit zusammen, wenn diese Firma mal grösser werden sollte, es noch ausreichend Platz im Netzwerk geben sollte, statt dass die Transfernetze ständig umgeändert werden sollten. Dies wäre effizienter, flexibler und den Arbeitsworkflow erhöhen. Aus genau diesem Grund entscheide ich mich für "Ganz hinten vom Kuchen". 
+Ich finde es sinnvoller, wenn das Netzwerk ganz hinten vom Kuchenstück ist. Der Grund dafür hängt damit zusammen, wenn diese Firma mal wachsen sollte, es noch ausreichend Platz im Netzwerk geben sollte, statt dass die Transfernetze ständig umgeändert werden sollten. Das wäre nicht nur effizienter, sondern auch flexibler und den würde somit Arbeitsworkflow erhöhen. Aus genau diesem Grund entscheide ich mich für "Ganz hinten vom Kuchen". 
 
 ---
 
 ## 3. Begründung des Vorgehens
 
 - **VLSM** ist die effizienteste Methode, wenn unterschiedlich große Subnetze benötigt werden.  
-- Ich beginne mit dem größten Netz, um Fragmentierung zu vermeiden und sicherzustellen, dass alle Netze ausreichend Platz finden.  
+- Ich beginne mit dem größten Netz vorhanden, um Fragmentierungen zu vermeiden und stelle sicher, dass alle Netze ausreichend Platz finden.  
 - Das Transfernetz erhält ein /30-Subnetz, da nur zwei IPs für die Router benötigt werden – das spart Adressen.
 
 ---
@@ -109,7 +109,7 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 | PC-B003  | 219.60.30.3 | 255.255.255.128   | 219.60.30.1            | Betrieb  |
 | Router-Einkauf  | 219.60.30.129 | 255.255.255.128   | -            | Einkauf  |
 | PC-E130  | 219.60.30.130 | 255.255.255.128   | 219.60.30.129            | Einkauf  |  
-| PC-E131  | 219.60.30.131 | 255.255.255.128   | 219.60.30.129            | Einkauf  |
+| PC-E131  | 219.60.30.131 | 255.255.255.128   | 219.60.30.129            | Einkauf  |  
 | Router-Verkauf  | 219.60.31.1 | 255.255.255.224   | -            | Verkauf  |
 | PC-V002  | 219.60.31.2 | 255.255.255.224   | 219.60.31.1            | Verkauf  |
 | PC-V003  | 219.60.31.3 | 255.255.255.224   | 219.60.31.1            | Verkauf  |
@@ -183,7 +183,7 @@ Sobald ich diese entsprechend konfigurierte, funktionieren die Verbindungen nun 
 
 ### 1. Wieviele freie IP-Adressen gibt es in der Abteilung Betrieb?
 
-Im Subnetz der Abteilung **Betrieb** (219.60.30.0/25) stehen insgesamt 126 nutzbare IP-Adressen zur Verfügung. Da 85 Geräte + 1 Gateway angeschlossen sind und eine IP-Adresse für das Gateway benötigt wird, sind exakt **40 freie IP-Adressen** in diesem Subnetz noch verfügbar.
+Im Subnetz der Abteilung **Betrieb** (219.60.30.0/25) stehen insgesamt 126 nutzbare IP-Adressen (nutzbare Hosts) zur Verfügung. Da 85 Geräte + 1 Gateway angeschlossen sind und eine weitere IP-Adresse für das Gateway benötigt wird (was 86 macht), sind exakt **40 freie IP-Adressen** in diesem Subnetz noch verfügbar.
 
 ---
 
@@ -199,16 +199,15 @@ Ja, das Design ist sinnvoll:
 - **VLSM** sorgt für eine effiziente und flexible Nutzung des Adressraums.
 - Die größten Abteilungen erhalten die größten Subnetze, sodass Wachstum möglich bleibt.
 - Das Transfernetz ist am Ende des Adressbereichs platziert, was Fragmentierung verhindert und der Best Practice in Unternehmensnetzwerken entspricht.
-- Die logische Trennung der Abteilungen erhöht Übersichtlichkeit und Sicherheit.
+- Die logische Trennung der Abteilungen erhöht Abtrennung und Netzwerksicherheit.
 
 ---
 
 ### 4. Gibt es Verbesserungsvorschläge bzgl. Netzwerk-Design?
 
-- **DHCP-Server** könnten die Verwaltung der IP-Adressen vereinfachen. Es kommt aber auf die Entscheidung der Firma drauf an, ob sie die IPs statisch vergeben oder einen DHCP-Server brauchen würden. 
+- **Ein DHCP-Server** könnten die Verwaltung der IP-Adressen vereinfachen. Es kommt aber in diesem Fall auf die Entscheidung der Firma drauf an, ob sie die IPs statisch vergeben oder einen DHCP-Server brauchen würden. 
 - **VLANs** für zusätzliche logische Trennung und Sicherheit. Wäre vielleicht in der Zukunft eine sinnvollere Methode, falls die Firma wachsen würde und Abtrennungen im Netzwerk benötigt werden. 
 - **Redundante Router- oder Switch-Verbindungen** für höhere Ausfallsicherheit.
-- **Dynamisches Routing** (z.B. OSPF) für größere, dynamische Netzwerke.
 - **Monitoring- und Logging-Systeme** für bessere Fehlerdiagnose und Netzwerksicherheit.
 
 ---
@@ -218,9 +217,8 @@ Ja, das Design ist sinnvoll:
 - **Wachstumsprognosen**: Wie viele neue Geräte werden in den nächsten Jahren pro Abteilung erwartet?
 - **Sicherheitsanforderungen**: Gibt es spezielle Compliance-Vorgaben oder sensible Daten, die besonders geschützt werden müssen?
 - **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades oder Netzwerkerweiterungen zur Verfügung?
-- **Verfügbarkeitsanforderungen**: Wie kritisch ist die Netzwerkverfügbarkeit für das Unternehmen?
-- **Geplante Anwendungen**: Werden bandbreitenintensive oder latenzkritische Dienste (z.B. VoIP, Videokonferenzen) genutzt?
-- **Standortverteilung**: Sind alle Abteilungen am selben Standort oder gibt es Außenstellen? 
+- **Verfügbarkeitsanforderungen**: Wie kritisch ist die Netzwerkverfügbarkeit für das Unternehmen? 
+- **Standortverteilung**: Sind alle Abteilungen am selben Standort oder gibt es mehrere Standorte? 
 
 ---
 

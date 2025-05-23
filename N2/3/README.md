@@ -120,6 +120,8 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 | 34.112.98.80       | 255.255.255.252     | -                  | C        |
 | 0.0.0.0            | 0.0.0.0             | 34.112.98.82       | S*       |
 
+**Erklärung**: Die Zeile zum Ziel-Netzwerk 0.0.0.0 mit Subnetzmaske 0.0.0.0 via 34.112.98.82 ist die sogenannte **Default-Route**. Alles, was nicht zu einem der lokalen Netze gehört, wird an den ISP-Router (34.112.98.82) weitergeleitet. 
+
 ---
 
 ### 5.4 Routingtabelle ISP-Router
@@ -130,9 +132,13 @@ Ich würde nun in diesem Abschnitt meiner Dokumentation zeigen, wie nun das aktu
 | 34.112.98.0        | 255.255.255.192     | 34.112.98.81       | S        |
 | 34.112.98.64       | 255.255.255.240     | 34.112.98.81       | S        |
 
+**Erklärung:** Die beiden internen Netze werden über die Adresse von RT-01 (34.112.98.81) als statische Routen erreicht. 
+
+Die Zeile 0.0.0.0/0 via 34.112.98.81 ist die Default-Route: Alles, was nicht zu einem der bekannten Netze gehört, wird zurück an RT-01 geschickt.
+
 ---
 
-**Hinweis:**  
+**Weitere Hinweise zum Routing:**  
 - Die Routingtabelle zeigt, wie RT-01 und der ISP-Router die verschiedenen Netzwerke erreichen.
 - Die Default-Route (0.0.0.0/0) auf RT-01 sorgt dafür, dass alle nicht explizit bekannten Netze an den ISP weitergeleitet werden.
 - Die statischen Routen auf dem ISP-Router zeigen zurück auf das Transfernetz-Interface von RT-01.
@@ -164,17 +170,20 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 ![PCs sind zwar eingerichtet, das Netzwerk funktioniert aber immer noch nicht](/N2/3/P2_3_Netz-eingerichtet,%20geht%20noch%20nicht.png)
 
 2. **Alle Gateways angegeben**: Damit die PCs überhaupt miteinander kommunizieren können, unabhängig in welchem Subnetz sie sind, konfigurierite ich die IPs der Router in den Interfaces und aktivierte alle Schnittstellen. 
-3. 
-4. **Routing konfiguriert**: Nun kam der schwierige Teil, das Routing zu definieren. Ich öffnete die GUI-Einstellungen zum Punkt "Routing" und konfigurierte die Routingtabellen Statisch ein. Diese habe ich beim "RT-01"-Router, sowie beim ISP-Router durchgeführt (Siehe Bild): 
+
+3. **Routing konfiguriert**: Nun kam der schwierige Teil, das Routing zu definieren. Ich öffnete die GUI-Einstellungen zum Punkt "Routing" und konfigurierte die Routingtabellen Statisch (Static) ein. Diese habe ich beim "RT-01"-Router, sowie beim ISP-Router durchgeführt (Siehe Bild): 
+
 ![Routing für Router RT-01 konfiguriert](/N2/3/P2_3_RT-01_Routing-Konf.png)
 
-**Erklärung**: Hier konfigurierte ich das Routing für den RT-01 Router. Das ist der Router, welches für die Verbindung zwischen den beiden Abteilungen "Produktion" und "Verkauf" zuständig ist.
+**Erklärung**: In dieser Abbildung sieht man die Konfiguration für das Routing für den Router RT-01. Man sieht unterhalb von "Network Address" die Konfiguration, welches auf **"0.0.0.0/0 via 34.112.98.82"** konfiguriert wurde. Diese sogenannte **"Default-Route"** sorgt dafür, dass alle Datenpakete, für die es keine spezifische Route in der Routingtabelle gibt, automatisch an die angegebene Next-Hop-Adresse (hier 34.112.98.82, also den ISP-Router) weitergeleitet werden.
+So erreichen alle Anfragen an unbekannte oder externe Netzwerke das Internet bzw. den nächsten Router. In diesem Fall würde es nur zum nächsten Router anpingen. Realistisch wäre diese Art einer Sturktur für eine Internetleitung natürlich nicht. Aber da das nur eine Simulation ist, passt es doch für jetzt. 
 
 ![Routing für ISP-Router konfiguriert](/N2/3/P2_3_ISP_Routing-Konf.png)
 
-**Erklärung**: Hier konfigurierte ich das Routing für den ISP-Router, damit die Geräte, unabhängig vom Subnetz, ins Internet gehen können. 
+**Erklärung**: Hier konfigurierte ich das Routing für den ISP-Router, damit die Geräte, unabhängig vom Subnetz, ins Internet gehen können. Da habe ich genauso wie beim RT-01-Router es so konfiguriert, dass die sogenannten **"Default-Route"** alle Datenpakete, automatisch an die angegebene Next-Hop-Adresse weitergeleitet werden. 
+So erreichen alle Anfragen an unbekannte oder externe Netzwerke das Internet bzw. den nächsten Router. In diesem Fall wäre es nur zum nächste Router (Also den RT-01) anpingen. 
 
-4. **Ping-Test**: Ich führte Ping-Tests durch, ob die Verbindungen nun funktionieren und zu meiner Überraschung, diese Methode, so wie ich es jetzt konfigurierte, funktioniert (Siehe Bild):
+1. **Ping-Test**: Ich führte Ping-Tests durch, ob die Verbindungen nun funktionieren und zu meiner Überraschung, diese Methode, so wie ich es jetzt konfigurierte, funktioniert (Siehe Bild):
 
 ![Ping-Test funktioniert einwandfrei!](/N2/3/P2_3_Netz-eingerichtet,%20funktioniert.png)
 
@@ -197,7 +206,7 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 → Ja, VLSM (Variable Length Subnet Masking) ist effizient, die Trennung erhöht Sicherheit und Übersichtlichkeit. **/30-Subnetz für Transfernetz** spart Adressen und ist praxistauglich. 
 
 ### 4. Gibt es Verbesserungsvorschläge bezg. Netzwerk-Design?  
-- Für größere Netzwerke: dynamisches Routing (OSPF), DHCP-Server, ACLs, ggf. größere Subnetze für Wachstum.
+- Für größere Netzwerke: dynamisches Routing (OSPF = Open Shortest Path First), DHCP-Server, wären gegebenenfalls Optionen größere Subnetze für Wachstum.
 - VLANs könnten die logische Trennung erweitern. 
 
 ### 5. Welche zusätzlichen Informationen wären nützlich, um für dieses Netzwerk-Design einen Optimierungsvorschlag auszuarbeiten?  
@@ -205,7 +214,7 @@ Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle
 - **Sicherheitsrichtlinien**: Gibt es spezielle Daten oder Compliance-Vorgaben, die isoliert werden müssen?
 - **Budgetrahmen**: Welche finanziellen Mittel stehen für Hardware-Upgrades zur Verfügung?
 - **Redundanzanforderungen**: Wie kritisch ist die Verfügbarkeit? (Ebenfalls wichtig)
-- **Anwendungsprofile**: Werden bandbreitenintensive Dienste (Video-Streaming, VoIP) genutzt?
+- **Anwendungsprofile**: Werden bandbreitenintensive Dienste (Wie z.B. Video-Streaming oder VoIP) genutzt?
 
 ---
 

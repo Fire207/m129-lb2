@@ -4,12 +4,15 @@
 
 **Theorie und Praxis kombiniert**
 
-Zuerst erstellen Sie das Netzwerk-Design. Danach setzen Sie die Umgebung mit CISCO Packet Tracer um (Vorlage weiter unten)
+Zuerst wird das Netzwerk-Design erstellt, danach wird die Umgebung mit CISCO Packet Tracer umgesetzt.
 
+---
 
 ## Ausgangslage
-Die **IT-Grow Holding** hat ihren **Hauptsitz** in Glattbrugg (Management und Verwaltung). Sie verwaltet zwei Tochterunternehmen. Die Tochter **Global** ist im gleichen Gebäude untergebracht, wie das Management. Die Tochter **Local** ist auf der anderen Strassenseite einquartiert. 
 
+Die **IT-Grow Holding** hat ihren Hauptsitz in Glattbrugg (Management und Verwaltung) und verwaltet zwei Tochterunternehmen:
+- **Global** (im gleichen Gebäude wie das Management)
+- **Local** (auf der anderen Straßenseite)
 
 | Produkt:   | Site **Global** | Site **Local** | 
 |:-----------|:---------------:|:--------------:|
@@ -18,129 +21,137 @@ Die **IT-Grow Holding** hat ihren **Hauptsitz** in Glattbrugg (Management und Ve
 | Drucker    | 7               | 2              |
 | **Total**  | **97**          | **17**         |
 
+Die beiden Teilfirmen sind über eine Standleitung miteinander verbunden. Die beiden Häuser haben getrennte Netze. Der Hauptsitz ist über einen DSL-Router mit dem Internet verbunden.
 
-Die beiden Teilfirmen sind über eine Standleitung miteinander verbunden. Die **beiden Häuser haben getrennte Netze**. Der Hauptsitz ist über einen **DSL-Router mit dem Internet** verbunden. Die IT-Verwaltung wird intern geführt. Sie sind verantworlich für das Netzwerkmanagement der gesamten Holding.
+---
 
-### Vorgaben:
-
-Folgende Bedingungen sind vorgegeben und **müssen** eingehalten werden:
+## Vorgaben 
 
 - Vom ISP erhalten sie den IP-Range: **178.19.22.0 /24**
-- Erstellen Sie **unterschiedlich grosse Subnetze** - für jede Abteilung eines, plus noch die **Transfernetze**.
+- Es müssen unterschiedlich grosse Subnetze erstellt werden – für jede Abteilung eines, plus die Transfernetze.
 
-# Meine Lösung
+---
 
-**Situations- und Netzwerkplan**
+## Situations- und Netzwerkplan
 
 ![Netzwerkplan](P3_4_netzwerk_800.jpg)
 
-## 1. Teilauftrag (Theorie)
+---
 
-Erstellen Sie für die **IT-Grow Holding** einen IP-Plan mit folgenden Teil-Aufgaben. Bei jeder Tabelle unten ist **die erste Zeile** als Beispiel ausgefüllt. Wenn sie [**DIESE Excel-Tabelle**](P3_4_Netzwerk-Einteilung.xlsx) vorher korrekt ausfüllen, fällt es Ihnen einfacher. Und; Sie haben eine hervorragende Hilfe bei der späteren Umsetzung.  
+## 1. Teilauftrag (Theorie-Teil)
 
-1.  Teilen Sie das erhaltene Netz in passende **Subnetze** auf.
-2.  Bestimmen Sie die **Netzadressen**, **Netzmasken** und **Broadcastadressen**.
-3.  Teilen Sie den **Routerinterfaces IP-Adressen** zu.
-4.  Erstellen Sie die **Routingtabellen** für **Router Haus A** und **Router
-    Haus B**.
+### 1.1 Netzgrössen
+Dieser Abschnitt befasst sich mit der Netzwerkgrösse. Hier wird gezeigt, wie viele Geräte pro Netzwerke sind, um dann die Subnetze entsprechend anzuordnen.
 
+| Netz   | Benötigte Adressen | Gewählte Netzgrösse | CIDR | Bemerkung                  |
+|--------|--------------------|---------------------|------|----------------------------|
+| Netz A | 97 + 1 (Router)    | 128                 | /25  | Global (Hauptsitz)         |
+| Netz B | 17 + 1 (Router)    | 32                  | /27  | Local (Tochter)            |
+| Netz T | 2 (Router-Router)  | 4                   | /30  | Transfernetz               |
+| Netz I | 2 (Router-Internet)| 4                   | /30  | Internetanbindung          |
 
-Meine Lösung zum Excel-Sheet befindet sich hier: [Excel-Sheet Lösung](/N3/4/P3_4_Netzwerk-Einteilung_Loesung.xlsx)
+### 1.2 Netzadressen
+Da die Grösse der Subnetze nun klar ist, werden hier die entsprechenden Subnetzmasken und die jeweiligen Broadcasts der Netzwerke angezeigt.
 
-
-### Netzgrössen
-
-| Netz | Benötigte Adressen | Gewählte  Netzgrösse |
-|------|-----------|----------------|
-| Netz I | 0 PCs + 0 LTs + 0 DR + 2 RT + 2 = 4  |    4  |
-| Netz T | AUSFÜLLEN | AUSFÜLLEN |
-| Netz A | AUSFÜLLEN | AUSFÜLLEN |
-| Netz B | AUSFÜLLEN | AUSFÜLLEN |
-
-### Netzadressen
-
-| Netz   | Grösse | Netzadresse/Netzmaske (Bit) | Dezimale Schreibweise der Netzmaske | Broadcastadresse |
-|--------|-----|-----|-----|-----|
-| Netz I |  4  | 178.19.22.192 /30  | 255.255.255.252 | 178.19.22.195 |
-| Netz T | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN |
-| Netz A | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN |
-| Netz B | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN | AUSFÜLLEN |
-
+| Netz   | Grösse | Netzadresse/Netzmaske (Bit) | Dezimale Netzmaske | Broadcastadresse    |
+|--------|--------|-----------------------------|--------------------|---------------------|
+| Netz A | 128    | 178.19.22.0 /25             | 255.255.255.128    | 178.19.22.127       |
+| Netz B | 32     | 178.19.22.128 /27           | 255.255.255.224    | 178.19.22.159       |
+| Netz T | 4      | 178.19.22.160 /30           | 255.255.255.252    | 178.19.22.163       |
+| Netz I | 4      | 178.19.22.192 /30           | 255.255.255.252    | 178.19.22.195       |
 
 ---
 
-### Grafische Darstellung (Kreis)
+### 1.3 Grafische Darstellung (Kreis)
+Ich habe mich für die Variante "Ganz hinten vom Kuchen" entschieden, da ich es für sinnvoll erachte, dass im Falle eines Wachstums des Unternehmens die Subnetze entsprechend angepasst werden. 
 
-HIER DEN KREIS MIT UNTERTEILUNG DER SUBNETZE EINFÜGEN (Z.B. ALS SCREENSHOT). 
-
-**ACHTUNG!** Das folgende Beispiel ist von einer **früheren** Übung und kann nicht verwendet werden!
-
-![Subnetting-Kreis-Beispiel](../../N2/3/P2_3_subnetz-kreis_800.jpg)
-
-- [Kreis-Vorlage mit Subnetzen - Visio-Datei](../5/P3_5_subnetz-kreise.vsdx)
-
+So sieht das Kreisdiagramm aus, welches für dieses Netzwerk verwendet wird:
+![Kreisdiagramm zur Aufgabe](/N3/4/P3_4_Kreisdiagramm.png)
 
 ---
 
-<br>
-
-### Router-Interfaces
+### 1.4 Router-Interfaces
 
 | **Router**      | **Interfaceadresse** | **Interface** |
 |-----------------|----------------------|---------------|
-| Router A Netz I | 178.19.22.194 /30    | s1            |
-| Router A Netz A | AUSFÜLLEN            | e0            |
-| Router A Netz T | AUSFÜLLEN            | s0            |
-| Router B Netz B | AUSFÜLLEN            | e0            |
-| Router B Netz T | AUSFÜLLEN            | s0            |
+| Router A Netz I | 178.19.22.249 /30    | s1            |
+| Router A Netz A | 178.19.22.1 /25      | e0            |
+| Router A Netz T | 178.19.22.253 /30    | s0            |
+| Router B Netz B | 178.19.22.129 /27    | e0            |
+| Router B Netz T | 178.19.22.254 /30    | s0            |
 
-### Routingtabelle Router A
+---
 
-| **Destination Network** (Zielnetz + Netzmaske) | **Next Hop** (Nächster Router auf dem Weg zum Ziel) | **Metric** (hier Hop Count)  | **Interface** (auf diesem Router) |
-|-----|------|----------|------|
-| (A) 178.19.22.0 /25   | -- | 0 | e0 |
-| (T) AUSFÜLLEN         | -- | 0 | s0 |
-| (I) AUSFÜLLEN         | -- | 0 | s1 |
-| (B) AUSFÜLLEN         | AUSFÜLLEN | 1 | s0 |
-| (Default) 0.0.0.0 / 0 | 178.19.22.193 /30 | -- | s1 |
+### 1.5 Routingtabellen
 
-### Routingtabelle Router B
+#### Router A
 
-| **Destination Network**  (Zielnetz + Netzmaske) | **Next Hop** (Nächster Router auf dem Weg zum Ziel) | **Metric** (hier Hop Count)  | **Interface** (auf diesem Router) |
-|--------|-------|-------|---------|
-| (T) AUSFÜLLEN  | -- | 0 | s0 |
-| (B) AUSFÜLLEN  | -- | 0 | e0 |
-| (Default) 0.0.0.0 / 0 | AUSFÜLLEN | -- | s0 |
+| Zielnetz (CIDR)            | Next Hop           | Metric | Interface |
+|----------------------------|--------------------|--------|-----------|
+| 178.19.22.0 /25 (Netz A)   | --                 | 0      | e0        |
+| 178.19.22.128 /27 (Netz B) | 178.19.22.254      | 1      | s0        |
+| 178.19.22.252 /30 (Netz T) | --                 | 0      | s0        |
+| 178.19.22.248 /30 (Netz I) | --                 | 0      | s1        |
+| 0.0.0.0 /0 (Default)       | 178.19.22.249      | --     | s1        |
+
+#### Router B
+
+| Zielnetz (CIDR)            | Next Hop           | Metric | Interface |
+|----------------------------|--------------------|--------|-----------|
+| 178.19.22.128 /27 (Netz B) | --                 | 0      | e0        |
+| 178.19.22.0 /25 (Netz A)   | 178.19.22.253      | 1      | s0        |
+| 178.19.22.252 /30 (Netz T) | --                 | 0      | s0        |
+| 0.0.0.0 /0 (Default)       | 178.19.22.253      | --     | s0        |
+
+---
+
+## 1.6 Excel-Sheet
+
+Ich löste die Excel-Aufgabe so gut es ging und packe hier die [Excel-Sheet mit Lösungen](/N3/4/P3_4_Netzwerk-Einteilung_Loesung.xlsx) und ein paar Screenshots als Beweise, im Fall wenn die Excel-Datei nicht funktionieren sollte: 
+![Excel Screenshot von den ersten beiden Subnetzen](/N3/4/P3_4_Die%20ersten%20beiden%20Subnetze.png)
+![Excel Screenshot von den beiden Transfernetzen gleich anschliessend](/N3/4/P3_4_Die%20beiden%20Transfernetze%20gleich.png)
+![Excel Screenshot von den beiden Transfernetzen ganz zuhinterst beim Netzwerk](/N3/4/P3_4_Die%20beiden%20Transfernetze%20ganz%20hinten.png)
+Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle. So werden mehrere Netzwerke verbunden und alle miteinander verbunden. 
+
+---
+
+## 2. Teilauftrag (Praxis-Teil mit Cisco Packet Tracer)
+
+### 2.1 Alle PCs eingerichtet:
 
 
-## 2. Teilauftrag (Praxis)
-Setzen Sie diese Netzwerkumgebung mit dem CISCO Packet Tracer um. Nutzen Sie dabei DIESE VORLAGE. Sie müssen **keine** weiteren Geräte anschliessend. Die Namen der Geräte sind bereits eingetragen. Sämtliche Konfigurationen fehlen noch. Achten Sie ausserdem darauf, dass diverse Netzwerkkarten noch eingeschaltet werden müssen, damit sie überhaupt funktionieren.
-- [CISCO Packet Tracer Vorlage](Vorlage.pkt)
+### 2.2 Gateways einrichten: 
+
+
+### 2.3 Routingtabelle konfigurieren: 
+
+
+### 2.4 Ping-Tests:
 
 
 
-## Abgabe:
+---
+
+## Abgabe
+
 - Dokumentation mit allen Angaben zum Netzwerk
-- Live-Demo bei der LP - Doku und CISCO PT (10’)
+- Live-Demo bei der LP – Doku und CISCO PT (10’)
 
+---
 
-## Ressourcen:
-- [Lösungen zu einer ählichen Aufgabe, die im Unterricht durchgeführt wurde](../5/P3_5_uebung_a.pdf)
-- [Tutorial "Routing Teil 2 (Statisches Routing)](https://tbzedu-my.sharepoint.com/:v:/g/personal/marcello_calisto_tbz_ch/ESfr6AaiCt9CuAcLbQ5Nx2oBcs1AZQJmm-E5RJ2z10lIXw?e=09mSUB) (Statisches Routing auf CISCO Packet Tracer erklärt) - 8:55
+## Ressourcen
+- [Excel-Sheet-Lösung](/N3/4/P3_4_Netzwerk-Einteilung_Loesung.xlsx)
+- [CISCO Packet Tracer Lösung](/N3/4/Loesung.pkt)
+- [Tutorial "Routing Teil 2 (Statisches Routing)](https://tbzedu-my.sharepoint.com/:v:/g/personal/marcello_calisto_tbz_ch/ESfr6AaiCt9CuAcLbQ5Nx2oBcs1AZQJmm-E5RJ2z10lIXw?e=09mSUB) (Statisches Routing auf CISCO Packet Tracer erklärt) – 8:55
 
+---
 
-## WICHTIGER HINWEIS
-Ich möchte vorsichtig darauf hinweisen, dass es sich hierbei nicht um die finale Version handelt. Ich bin derzeit noch mit den Vorbereitungen beschäftigt.
+## Wichtiger Hinweis
 
-<br>
-
-
+*Dies ist noch nicht die finale Version der Dokumentation. Ich bin derzeit noch mit den Vorbereitungen beschäftigt.*
 
 ---
 
 > [⇧ **Zurück zu N3** (Expert)](N3/)
-
----
-
-> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/christoph.haas07/m129-lb2/)
-
+>
+> [⇧ **Zurück zur Hauptseite**](https://gitlab.com/ser-cal/m129-lb2)

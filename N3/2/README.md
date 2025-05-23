@@ -7,7 +7,7 @@
 Sie erhalten mehrere virtuelle Netzwerke als Filiusdateien. In den Netzwerken sind jeweils Fehler vorhanden.  
 Das Netzwerklayout ist für alle Aufgaben identisch:
 
-![Netzwerkplan](netzwerk_800.png)
+![Netzwerkplan](netzwerk.png)
 
 ---
 
@@ -67,14 +67,59 @@ Die Darstellung der Screenshots in den Tabellen könnte etwas grösser sein. Wen
 
 ---
 
-## 3. Fazit
+## 3. Gerätekonfiguration
+Um die Netzwerkkonfigurationen von den Geräten in diesem Netzwerk genauer zu verstehen, gibt es diese übersichtliche Liste: 
+
+| Netzwerk   | Gerät      | Port      | IP-Adresse     | Subnetzmaske        | Gateway        | Hinweise                    |
+|------------|------------|-----------|----------------|---------------------|---------------|-----------------------------|
+| Netzwerk 1 | NB-1-1     | -         | 192.168.1.11   | 255.255.255.0       | 192.168.1.1   |                             |
+| Netzwerk 1 | NB-1-2     | -         | 192.168.1.12   | 255.255.255.0       | 192.168.1.1   |                             |
+| Netzwerk 1 | RT-03      | Port3     | 192.168.1.1    | 255.255.255.0       | -             | Gateway für NW 1            |
+| Netzwerk 2 | NB-2-1     | -         | 192.168.2.11   | 255.255.255.0       | 192.168.2.1   |                             |
+| Netzwerk 2 | NB-2-2     | -         | 192.168.2.12   | 255.255.255.0       | 192.168.2.1   |                             |
+| Netzwerk 2 | RT-03      | Port4     | 192.168.2.1    | 255.255.255.0       | -             | Gateway für NW 2            |
+| Router     | RT-03      | Allgemein | 10.1.0.2       | -                   | -             | Verbindung zu RT-02         |
+| Router     | RT-03      | Port2     | 10.1.0.1       | 255.255.255.0       | -             | Verbindung zu RT-02         |
+| Netzwerk 3 | NB-3-1     | -         | 192.168.3.11   | 255.255.255.0       | 192.168.3.1   |                             |
+| Netzwerk 3 | NB-3-2     | -         | 192.168.3.12   | 255.255.255.0       | 192.168.3.1   |                             |
+| Netzwerk 3 | RT-02      | Port3     | 192.168.3.1    | 255.255.255.0       | -             | Gateway für NW 3            |
+| Netzwerk 4 | NB-4-1     | -         | 192.168.4.11   | 255.255.255.0       | 192.168.4.1   |                             |
+| Netzwerk 4 | NB-4-2     | -         | 192.168.4.12   | 255.255.255.0       | 192.168.4.1   |                             |
+| Netzwerk 4 | RT-02      | Port4     | 192.168.4.1    | 255.255.255.0       | -             | Gateway für NW 4            |
+| Router     | RT-02      | Allgemein | 10.2.0.2       | -                   | -             | Verbindung zu RT-01 & RT-03 |
+| Router     | RT-02      | Port2     | 10.1.0.2       | 255.255.255.0       | -             | Verbindung zu RT-03         |
+| Router     | RT-02      | Port5     | 10.2.0.1       | 255.255.255.0       | -             | Verbindung zu RT-01         |
+| Router     | RT-01      | Allgemein | 15.2.1.10      | -                   | -             | Verbindung ins Internet     |
+| Router     | RT-01      | Port2     | 10.2.0.2       | 255.255.255.0       | -             | Verbindung zu RT-02         |
+| Router     | RT-01      | Port3     | 15.2.1.9       | 255.255.255.0       | -             | Internetanbindung           |
+
+**Warum funktioniert dieses Netzwerk?**: Das Netzwerk funktioniert, weil die Adressierung, die Gateway-Einstellungen und die Router-Verbindungen logisch und korrekt eingerichtet sind. Dadurch ist die Kommunikation sowohl innerhalb der einzelnen Netzwerke als auch zwischen den Netzwerken ohne Probleme möglich.
+
+Somit sollte nun die Konfiguration der Geräte auf dieser Tabelle übersichtlicher sein.
+
+## 4. Erklärung Routingtabelle
+
+### 4.1 Was ist eine Routingtabelle?
+Routingtabellen werden dazu verwendet, um zu bestimmen, wohin die Datenpakete im Netzwerk weitergeleitet werden, die über ein IP-Netzwerk übertragen werden. Die Routingtabelle dient als Adresszuordnung für Netzwerke. Sie speichert, woher (Quelle) die Datenpakete versendet werden und an wo (Ziel) diese versendet werden. 
+
+### 4.2 Wie funktioniert eine Routingtabelle?
+Die Routingtabelle funktionert so: Jedes Mal, wennn ein Paket über den Router an einen Host in einem anderen Netzwerk weitergeleitet wird, konsultiert der Router die Routing-Tabelle, um die IP-Adresse des Zielrechners und den besten Weg dorthin zu finden. Das Paket wird dann an einen benachbarten Router oder den nächsten in der entsprechenden Tabelle aufgeführten **Hop** weitergeleitet, bis es seine finale Endstation. 
+
+### 4.3. Arten von Routingtabellen
+Es gibt 2 Hauptarten von Routingtabellen, die sich in ihrer Funktionsweise unterscheiden: 
+- **Statische Routen**: Die Einträge werden manuell konfiguriet und bleiben undverändert. Es sei denn, ein Systemadiministrator passt diese an. Diese Methode wird häufig in kleineren Netzwerken oder in Umgebungen mit vorhersehbarem verkehr eingesetzt. 
+- **Dynamische Routingtabelle**: Hier nutzen Router Routing-Protokolle (wie RIP, OSPF oder BGP), um Routen automatisch zu berechnen und bei Änderungen im Netzwerk zu aktualisieren. Diese Methode wird oft in grossen und komplexen Netzwerken verwendet, da diese Technologien flexibler bei der Umsetzung sind. 
+
+---
+
+## 5. Fazit
 
 Alle Aufgaben zu N3/2 wurden erfolgreich gelöst. Die Netzwerke funktionieren nach der Korrektur einwandfrei.  
 Die Fehlersuche wurde strukturiert dokumentiert und mit Screenshots belegt (Siehe oben).
 
 ---
 
-## 4. Anhang
+## 6. Anhang
 
 - Filius-Lösungsdateien:  
   1. [Filius-Lösung_1](/N3/2/Lösungen/netzwerk-fehler-1_Loesung.fls)  
