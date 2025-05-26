@@ -38,6 +38,7 @@ Die beiden Teilfirmen sind über eine Standleitung miteinander verbunden. Die be
 
 ---
 
+# Meine Lösung
 ## 1. Teilauftrag (Theorie-Teil)
 
 ### 1.1 Netzgrössen
@@ -136,6 +137,9 @@ Ich löste die Excel-Aufgabe so gut es ging und packe hier die [Excel-Sheet mit 
 Kurzgesagt: Die Transfernetze verbinden mehrere Router über eine Routingtabelle. So werden mehrere Netzwerke verbunden und alle miteinander verbunden. 
 
 ---
+
+### 1.8 Vorlage-Datei
+Bei der Bearbeitung der Aufgabe wurde die Datei **[VORLAGE_m129_subneting_uebung_B_v1.0_loes.pdf](/N3/4/VORLAGE_m129_subneting_uebung_B_v1.0_loes.pdf)** zur Kenntnis genommen. Obwohl es sich bei diesem Blatt um ein Lösungsblatt handelte, nutzte ich es dennoch, um die Funktionsweise der Routingtabelle zu ergründen. Nach einer oberflächlichen Analyse des Dokuments wurde der Versuch unternommen, die evidentesten Schritte zu identifizieren, um eine fundierte Interpretation des Themas zu ermöglichen. Dieser Ansatz führte schließlich zum gewünschten Erfolg. 
 
 ## 2. Teilauftrag (Praxis-Teil mit Cisco Packet Tracer)
 
@@ -250,6 +254,8 @@ Die Dokumentation zeigt anschaulich, wie durch gezieltes Subnetting und den Eins
 
 - Dokumentation mit allen Angaben zum Netzwerk
 - Live-Demo bei der LP – Doku und CISCO PT (10’)
+- [Excel-Sheet](/N3/4/P3_4_Netzwerk-Einteilung_Loesung.xlsx)
+- [Fertige Cisco Datei](/N3/4/Loesung.pkt)
 
 ---
 
