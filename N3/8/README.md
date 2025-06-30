@@ -32,7 +32,7 @@ Die Hauptvorteile sind:
 
 In dieser Aufgabe richten wir genau diese Trennung ein. Da kein Inter-VLAN-Routing konfiguriert wird, ist die Kommunikation zwischen den verschiedenen VLANs absichtlich unterbunden.
 
-## 2. Planungsphase (Theorie)
+## 2. Planungsphase (Theorie) 
 Um ein Netzwerk nun in VLANs zu unterteilen und das Netzwerkverkehr zu segmentieren, wird das Netzwerk in 4 separate VLANs unterteilt. Jede Abteilung erhält ihr eigenes VLAN, wodurch Broadcast-Anfragen nur innerhalb der jerweiligen Abteilung bleiben. da in dieser ersten Phase kein Inter-VLAN-Routing konfiguriert wird, können die Abteilungen nicht miteinander kommunizieren, was die Sicherheit und Übersichtlichkeit erhöht. 
 
 ### 2.1 IP-Adressplan
